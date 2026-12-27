@@ -1,3 +1,9 @@
+# L3bin (development version)
+
+* New `bin_stats()` summarizes values in bins as counts, sums, and sums of
+  squares, with optional weights. New `combine_stats()` adds these up over time,
+  between files, or to a coarser grid (#4).
+
 # L3bin 0.3.0
 
 * New `xy_from_bin()`, `rct_from_bin()` and `polygon_from_bin()` create geometry

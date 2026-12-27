@@ -2,7 +2,9 @@
 
 export(L3bin)
 export(bin_from_lonlat)
+export(bin_stats)
 export(children_from_bin)
+export(combine_stats)
 export(crop_bins)
 export(extent_from_bin)
 export(lonlat_from_bin)
