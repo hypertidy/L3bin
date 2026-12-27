@@ -1,6 +1,6 @@
 # Changelog
 
-## L3bin (development version)
+## L3bin 0.3.0
 
 - New
   [`xy_from_bin()`](https://hypertidy.github.io/L3bin/reference/xy_from_bin.md),

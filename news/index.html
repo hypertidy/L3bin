@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">L3bin</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.2.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,7 +37,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="l3bin-development-version">L3bin (development version)<a class="anchor" aria-label="anchor" href="#l3bin-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.3.0" id="l3bin-030">L3bin 0.3.0<a class="anchor" aria-label="anchor" href="#l3bin-030"></a></h2>
 <ul><li><p>New <code><a href="../reference/xy_from_bin.html">xy_from_bin()</a></code>, <code><a href="../reference/xy_from_bin.html">rct_from_bin()</a></code> and <code><a href="../reference/xy_from_bin.html">polygon_from_bin()</a></code> create geometry vectors of bins with the wk package, for conversion to sf and other formats. <code><a href="../reference/xy_from_bin.html">polygon_from_bin()</a></code> can add points along the parallels, so that tools which read edges as great circles, such as s2 and bigcurve, keep the shape of the bins (<a href="https://github.com/hypertidy/L3bin/issues/2" class="external-link">#2</a>).</p></li>
 <li><p><code>polygon_from_bin(nodes = TRUE)</code> includes the corners of bins in adjacent rows, so that neighbouring bins share exactly the same edges and form a mesh in topology tools such as wkpool.</p></li>
 <li><p><code><a href="../reference/extent_from_bin.html">extent_from_bin()</a></code> now gives exactly the same coordinates for edges shared by neighbouring bins. Previously they could differ by rounding error.</p></li>
