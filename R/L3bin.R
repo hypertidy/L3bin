@@ -90,7 +90,7 @@ row_from_lat <- function(lat, NUMROWS) {
 #' @param NUMROWS number of rows in the grid
 #'
 #' @return vector of bin numbers, integer unless the grid has too many bins (see
-#'   [L3bin()]), and `NA` where `lon` or `lat` is missing
+#'   [L3bin()]), and `NA` where `lon` or `lat` is missing or infinite
 #' @export
 #' @examples
 #' bin_from_lonlat(147, -42, 1024)
@@ -98,8 +98,13 @@ row_from_lat <- function(lat, NUMROWS) {
 bin_from_lonlat <- function(lon, lat, NUMROWS) {
   grid <- L3bin(NUMROWS)
   n <- if (length(lon) && length(lat)) max(length(lon), length(lat)) else 0
-  lon <- .wrap_lon(rep_len(lon, n))
-  row <- row_from_lat(rep_len(lat, n), NUMROWS)
+  .find_bin(rep_len(lon, n), rep_len(lat, n), grid)
+}
+
+.find_bin <- function(lon, lat, grid) {
+  lat[is.infinite(lat)] <- NA
+  lon <- .wrap_lon(lon)
+  row <- row_from_lat(lat, grid$NUMROWS)
   numbin <- grid$numbin[row]
   ## lon = 180 is the seam; keep it in the last bin of its row
   col <- pmin(floor((lon + 180) * numbin / 360), numbin - 1)

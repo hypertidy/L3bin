@@ -187,3 +187,8 @@ test_that("bins match the NASA reference code", {
   expect_equal(bin_from_lonlat(lon, lat, 4320),
                c(3936835, 1, 23761676, 11881079, 11889239, 22842481))
 })
+
+test_that("infinite coordinates have no bin", {
+  expect_equal(is.na(bin_from_lonlat(c(Inf, 0, -Inf, 0), c(0, Inf, 0, 0), 12)),
+               c(TRUE, TRUE, TRUE, FALSE))
+})

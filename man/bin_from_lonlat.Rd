@@ -15,7 +15,7 @@ bin_from_lonlat(lon, lat, NUMROWS)
 }
 \value{
 vector of bin numbers, integer unless the grid has too many bins (see
-\code{\link[=L3bin]{L3bin()}}), and \code{NA} where \code{lon} or \code{lat} is missing
+\code{\link[=L3bin]{L3bin()}}), and \code{NA} where \code{lon} or \code{lat} is missing or infinite
 }
 \description{
 Bin number from longitude and latitude for a given grid with NUMROWS unique latitudes.

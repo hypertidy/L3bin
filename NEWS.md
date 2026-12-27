@@ -1,5 +1,12 @@
 # L3bin (development version)
 
+* New `grid_from_bin()` creates a regular grid of values from values in bins, in
+  longitude and latitude or a map projection. `bin_from_grid()` gives the bin for
+  each pixel, to use for many sets of values (#4).
+
+* `bin_from_lonlat()` now gives `NA` for infinite latitudes, as it does for
+  longitudes. Previously these were in the bins at the poles.
+
 * New `bin_stats()` summarizes values in bins as counts, sums, and sums of
   squares, with optional weights. New `combine_stats()` adds these up over time,
   between files, or to a coarser grid (#4).
