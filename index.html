@@ -208,36 +208,12 @@
 <span><span class="co">#&gt; [1] 487 488 530 531</span></span>
 <span><span class="fu"><a href="reference/parent_from_bin.html">parent_from_bin</a></span><span class="op">(</span><span class="va">bin</span>, <span class="va">nr</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1]  4 30</span></span></code></pre></div>
-<p>Every bin has exactly one parent, so stored sums and counts can be aggregated to a coarser grid without going back to the original data. The totals are preserved, but individual bins only approximate binning the original data at the coarser resolution.</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
-<span><span class="va">lon</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">1e4</span>, <span class="op">-</span><span class="fl">180</span>, <span class="fl">180</span><span class="op">)</span></span>
-<span><span class="va">lat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">asin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">1e4</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">*</span> <span class="fl">180</span> <span class="op">/</span> <span class="va">pi</span></span>
-<span><span class="va">value</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">cos</a></span><span class="op">(</span><span class="va">lat</span> <span class="op">*</span> <span class="va">pi</span> <span class="op">/</span> <span class="fl">180</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co">## sum and count in each bin at 24 rows</span></span>
-<span><span class="va">bin24</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/bin_from_lonlat.html">bin_from_lonlat</a></span><span class="op">(</span><span class="va">lon</span>, <span class="va">lat</span>, <span class="fl">24</span><span class="op">)</span></span>
-<span><span class="va">fine</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span>sum <span class="op">=</span> <span class="va">value</span>, n <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">~</span> <span class="va">bin</span>, <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span>bin <span class="op">=</span> <span class="va">bin24</span><span class="op">)</span>, <span class="va">sum</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co">## then aggregate those to 12 rows</span></span>
-<span><span class="va">fine</span><span class="op">$</span><span class="va">parent</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/parent_from_bin.html">parent_from_bin</a></span><span class="op">(</span><span class="va">fine</span><span class="op">$</span><span class="va">bin</span>, <span class="fl">24</span><span class="op">)</span></span>
-<span><span class="va">coarse</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/cbind.html" class="external-link">cbind</a></span><span class="op">(</span><span class="va">sum</span>, <span class="va">n</span><span class="op">)</span> <span class="op">~</span> <span class="va">parent</span>, <span class="va">fine</span>, <span class="va">sum</span><span class="op">)</span></span>
-<span><span class="va">coarse</span><span class="op">$</span><span class="va">mean</span> <span class="op">&lt;-</span> <span class="va">coarse</span><span class="op">$</span><span class="va">sum</span> <span class="op">/</span> <span class="va">coarse</span><span class="op">$</span><span class="va">n</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">coarse</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   parent       sum  n      mean</span></span>
-<span><span class="co">#&gt; 1      1 11.930982 66 0.1807725</span></span>
-<span><span class="co">#&gt; 2      2  8.625599 49 0.1760326</span></span>
-<span><span class="co">#&gt; 3      3 10.212369 57 0.1791644</span></span>
-<span><span class="co">#&gt; 4      4 22.029472 58 0.3798185</span></span>
-<span><span class="co">#&gt; 5      5 19.625772 48 0.4088703</span></span>
-<span><span class="co">#&gt; 6      6 20.251212 52 0.3894464</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">fine</span><span class="op">$</span><span class="va">n</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">coarse</span><span class="op">$</span><span class="va">n</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 10000 10000</span></span></code></pre></div>
+<p>Every bin has exactly one parent, so sums and counts for bins can be aggregated to a coarser grid.</p>
 <div class="section level3">
 <h3 id="bins-as-a-mesh">Bins as a mesh<a class="anchor" aria-label="anchor" href="#bins-as-a-mesh"></a>
 </h3>
 <p>Bins in adjacent rows don’t line up, so the polygons of neighbouring bins don’t usually have the same corners. Use <code>nodes = TRUE</code> to include the corners from adjacent rows. Neighbouring bins then share exactly the same edges, and <a href="https://github.com/hypertidy/wkpool" class="external-link">wkpool</a> can treat them as a mesh.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://hypertidy.github.io/wkpool/" class="external-link">wkpool</a></span><span class="op">)</span></span>
 <span><span class="va">nr</span> <span class="op">&lt;-</span> <span class="fl">24</span></span>
 <span><span class="co">## a bin, its neighbours, and their neighbours</span></span>
@@ -255,6 +231,47 @@
 <p><img src="reference/figures/README-mesh-1.png" alt="" width="100%"></p>
 <p>For the whole globe use <code>merge_coincident(pool, period_x = 360)</code> to join the seam at longitude 180.</p>
 </div>
+</div>
+<div class="section level2">
+<h2 id="statistics">Statistics<a class="anchor" aria-label="anchor" href="#statistics"></a>
+</h2>
+<p><code><a href="reference/bin_stats.html">bin_stats()</a></code> stores the count, sum of weights, sum, and sum of squares of the values in each bin. These can be added up later with <code><a href="reference/bin_stats.html">combine_stats()</a></code>, so means and variances over any period don’t need the original data.</p>
+<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">nr</span> <span class="op">&lt;-</span> <span class="fl">24</span></span>
+<span><span class="va">lon</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">1e4</span>, <span class="op">-</span><span class="fl">180</span>, <span class="fl">180</span><span class="op">)</span></span>
+<span><span class="va">lat</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">asin</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Uniform.html" class="external-link">runif</a></span><span class="op">(</span><span class="fl">1e4</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">1</span><span class="op">)</span><span class="op">)</span> <span class="op">*</span> <span class="fl">180</span> <span class="op">/</span> <span class="va">pi</span></span>
+<span><span class="va">bin</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/bin_from_lonlat.html">bin_from_lonlat</a></span><span class="op">(</span><span class="va">lon</span>, <span class="va">lat</span>, <span class="va">nr</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">day1</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/bin_stats.html">bin_stats</a></span><span class="op">(</span><span class="va">bin</span>, <span class="fl">28</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">cos</a></span><span class="op">(</span><span class="va">lat</span> <span class="op">*</span> <span class="va">pi</span> <span class="op">/</span> <span class="fl">180</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">1e4</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">day2</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/bin_stats.html">bin_stats</a></span><span class="op">(</span><span class="va">bin</span>, <span class="fl">28</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/Trig.html" class="external-link">cos</a></span><span class="op">(</span><span class="va">lat</span> <span class="op">*</span> <span class="va">pi</span> <span class="op">/</span> <span class="fl">180</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html" class="external-link">rnorm</a></span><span class="op">(</span><span class="fl">1e4</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">both</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/bin_stats.html">combine_stats</a></span><span class="op">(</span><span class="va">day1</span>, <span class="va">day2</span><span class="op">)</span></span>
+<span><span class="va">both</span><span class="op">$</span><span class="va">mean</span> <span class="op">&lt;-</span> <span class="va">both</span><span class="op">$</span><span class="va">sumwx</span> <span class="op">/</span> <span class="va">both</span><span class="op">$</span><span class="va">sumw</span></span>
+<span><span class="va">both</span><span class="op">$</span><span class="va">var</span> <span class="op">&lt;-</span> <span class="va">both</span><span class="op">$</span><span class="va">sumwx2</span> <span class="op">/</span> <span class="va">both</span><span class="op">$</span><span class="va">sumw</span> <span class="op">-</span> <span class="va">both</span><span class="op">$</span><span class="va">mean</span><span class="op">^</span><span class="fl">2</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">both</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   bin  n sumw     sumwx    sumwx2     mean      var</span></span>
+<span><span class="co">#&gt; 1   1 24   24  40.44988  103.7223 1.685412 1.481149</span></span>
+<span><span class="co">#&gt; 2   2 28   28  66.93963  199.9773 2.390701 1.426596</span></span>
+<span><span class="co">#&gt; 3   3 24   24  54.18765  167.9024 2.257819 1.898188</span></span>
+<span><span class="co">#&gt; 4   4 24   24 132.94712  805.5542 5.539463 2.879105</span></span>
+<span><span class="co">#&gt; 5   5 32   32 197.53565 1294.7027 6.172989 2.353664</span></span>
+<span><span class="co">#&gt; 6   6 52   52 296.02928 1792.8610 5.692871 2.069319</span></span></code></pre></div>
+<p>To aggregate to a coarser grid, replace each bin with its parent and combine. The totals are preserved, but individual bins only approximate binning the original data at the coarser resolution.</p>
+<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">coarse</span> <span class="op">&lt;-</span> <span class="va">both</span></span>
+<span><span class="va">coarse</span><span class="op">$</span><span class="va">bin</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/parent_from_bin.html">parent_from_bin</a></span><span class="op">(</span><span class="va">both</span><span class="op">$</span><span class="va">bin</span>, <span class="va">nr</span><span class="op">)</span></span>
+<span><span class="va">coarse</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/bin_stats.html">combine_stats</a></span><span class="op">(</span><span class="va">coarse</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">coarse</span><span class="op">)</span></span>
+<span><span class="co">#&gt;   bin   n sumw     sumwx    sumwx2</span></span>
+<span><span class="co">#&gt; 1   1 132  132  666.9619  3996.840</span></span>
+<span><span class="co">#&gt; 2   2  98   98  464.6931  2569.764</span></span>
+<span><span class="co">#&gt; 3   3 114  114  556.9554  3192.870</span></span>
+<span><span class="co">#&gt; 4   4 116  116 1244.2233 13908.417</span></span>
+<span><span class="co">#&gt; 5   5  96   96 1085.2730 12610.108</span></span>
+<span><span class="co">#&gt; 6   6 104  104 1138.3381 12918.490</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">both</span><span class="op">$</span><span class="va">n</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/sum.html" class="external-link">sum</a></span><span class="op">(</span><span class="va">coarse</span><span class="op">$</span><span class="va">n</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 20000 20000</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a>

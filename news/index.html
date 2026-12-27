@@ -33,9 +33,13 @@
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Changelog</h1>
-      <small>Source: <a href="https://github.com/hypertidy/L3bin/blob/v0.3.0/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/hypertidy/L3bin/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="l3bin-development-version">L3bin (development version)<a class="anchor" aria-label="anchor" href="#l3bin-development-version"></a></h2>
+<ul><li>New <code><a href="../reference/bin_stats.html">bin_stats()</a></code> summarizes values in bins as counts, sums, and sums of squares, with optional weights. New <code><a href="../reference/bin_stats.html">combine_stats()</a></code> adds these up over time, between files, or to a coarser grid (<a href="https://github.com/hypertidy/L3bin/issues/4" class="external-link">#4</a>).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="l3bin-030">L3bin 0.3.0<a class="anchor" aria-label="anchor" href="#l3bin-030"></a></h2>
 <ul><li><p>New <code><a href="../reference/xy_from_bin.html">xy_from_bin()</a></code>, <code><a href="../reference/xy_from_bin.html">rct_from_bin()</a></code> and <code><a href="../reference/xy_from_bin.html">polygon_from_bin()</a></code> create geometry vectors of bins with the wk package, for conversion to sf and other formats. <code><a href="../reference/xy_from_bin.html">polygon_from_bin()</a></code> can add points along the parallels, so that tools which read edges as great circles, such as s2 and bigcurve, keep the shape of the bins (<a href="https://github.com/hypertidy/L3bin/issues/2" class="external-link">#2</a>).</p></li>

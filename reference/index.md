@@ -6,6 +6,9 @@
   Initialize values for a particular binning
 - [`bin_from_lonlat()`](https://hypertidy.github.io/L3bin/reference/bin_from_lonlat.md)
   : Generate bin number from longitude latitude.
+- [`bin_stats()`](https://hypertidy.github.io/L3bin/reference/bin_stats.md)
+  [`combine_stats()`](https://hypertidy.github.io/L3bin/reference/bin_stats.md)
+  : Bin statistics that can be combined
 - [`crop_bins()`](https://hypertidy.github.io/L3bin/reference/crop_bins.md)
   : Crop L3 init object with an extent
 - [`extent_from_bin()`](https://hypertidy.github.io/L3bin/reference/extent_from_bin.md)

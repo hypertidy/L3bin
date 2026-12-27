@@ -244,37 +244,8 @@ parent_from_bin(bin, nr)
 #> [1]  4 30
 ```
 
-Every bin has exactly one parent, so stored sums and counts can be
-aggregated to a coarser grid without going back to the original data.
-The totals are preserved, but individual bins only approximate binning
-the original data at the coarser resolution.
-
-``` r
-
-set.seed(1)
-lon <- runif(1e4, -180, 180)
-lat <- asin(runif(1e4, -1, 1)) * 180 / pi
-value <- cos(lat * pi / 180)
-
-## sum and count in each bin at 24 rows
-bin24 <- bin_from_lonlat(lon, lat, 24)
-fine <- aggregate(cbind(sum = value, n = 1) ~ bin, data.frame(bin = bin24), sum)
-
-## then aggregate those to 12 rows
-fine$parent <- parent_from_bin(fine$bin, 24)
-coarse <- aggregate(cbind(sum, n) ~ parent, fine, sum)
-coarse$mean <- coarse$sum / coarse$n
-head(coarse)
-#>   parent       sum  n      mean
-#> 1      1 11.930982 66 0.1807725
-#> 2      2  8.625599 49 0.1760326
-#> 3      3 10.212369 57 0.1791644
-#> 4      4 22.029472 58 0.3798185
-#> 5      5 19.625772 48 0.4088703
-#> 6      6 20.251212 52 0.3894464
-c(sum(fine$n), sum(coarse$n))
-#> [1] 10000 10000
-```
+Every bin has exactly one parent, so sums and counts for bins can be
+aggregated to a coarser grid.
 
 ### Bins as a mesh
 
@@ -307,6 +278,59 @@ plot(arcs_to_wkb(pool[!inside]), add = TRUE, col = "firebrick", lwd = 3)
 For the whole globe use `merge_coincident(pool, period_x = 360)` to join
 the seam at longitude 180.
 
+## Statistics
+
+[`bin_stats()`](https://hypertidy.github.io/L3bin/reference/bin_stats.md)
+stores the count, sum of weights, sum, and sum of squares of the values
+in each bin. These can be added up later with
+[`combine_stats()`](https://hypertidy.github.io/L3bin/reference/bin_stats.md),
+so means and variances over any period don’t need the original data.
+
+``` r
+
+set.seed(1)
+nr <- 24
+lon <- runif(1e4, -180, 180)
+lat <- asin(runif(1e4, -1, 1)) * 180 / pi
+bin <- bin_from_lonlat(lon, lat, nr)
+
+day1 <- bin_stats(bin, 28 * cos(lat * pi / 180) + rnorm(1e4))
+day2 <- bin_stats(bin, 28 * cos(lat * pi / 180) + rnorm(1e4))
+
+both <- combine_stats(day1, day2)
+both$mean <- both$sumwx / both$sumw
+both$var <- both$sumwx2 / both$sumw - both$mean^2
+head(both)
+#>   bin  n sumw     sumwx    sumwx2     mean      var
+#> 1   1 24   24  40.44988  103.7223 1.685412 1.481149
+#> 2   2 28   28  66.93963  199.9773 2.390701 1.426596
+#> 3   3 24   24  54.18765  167.9024 2.257819 1.898188
+#> 4   4 24   24 132.94712  805.5542 5.539463 2.879105
+#> 5   5 32   32 197.53565 1294.7027 6.172989 2.353664
+#> 6   6 52   52 296.02928 1792.8610 5.692871 2.069319
+```
+
+To aggregate to a coarser grid, replace each bin with its parent and
+combine. The totals are preserved, but individual bins only approximate
+binning the original data at the coarser resolution.
+
+``` r
+
+coarse <- both
+coarse$bin <- parent_from_bin(both$bin, nr)
+coarse <- combine_stats(coarse)
+head(coarse)
+#>   bin   n sumw     sumwx    sumwx2
+#> 1   1 132  132  666.9619  3996.840
+#> 2   2  98   98  464.6931  2569.764
+#> 3   3 114  114  556.9554  3192.870
+#> 4   4 116  116 1244.2233 13908.417
+#> 5   5  96   96 1085.2730 12610.108
+#> 6   6 104  104 1138.3381 12918.490
+c(sum(both$n), sum(coarse$n))
+#> [1] 20000 20000
+```
+
 ## Code of Conduct
 
 Please note that the L3bin project is released with a [Contributor Code
@@ -322,6 +346,9 @@ By contributing to this project, you agree to abide by its terms.
   Initialize values for a particular binning
 - [`bin_from_lonlat()`](https://hypertidy.github.io/L3bin/reference/bin_from_lonlat.md)
   : Generate bin number from longitude latitude.
+- [`bin_stats()`](https://hypertidy.github.io/L3bin/reference/bin_stats.md)
+  [`combine_stats()`](https://hypertidy.github.io/L3bin/reference/bin_stats.md)
+  : Bin statistics that can be combined
 - [`crop_bins()`](https://hypertidy.github.io/L3bin/reference/crop_bins.md)
   : Crop L3 init object with an extent
 - [`extent_from_bin()`](https://hypertidy.github.io/L3bin/reference/extent_from_bin.md)

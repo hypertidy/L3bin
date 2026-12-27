@@ -1,5 +1,15 @@
 # Changelog
 
+## L3bin (development version)
+
+- New
+  [`bin_stats()`](https://hypertidy.github.io/L3bin/reference/bin_stats.md)
+  summarizes values in bins as counts, sums, and sums of squares, with
+  optional weights. New
+  [`combine_stats()`](https://hypertidy.github.io/L3bin/reference/bin_stats.md)
+  adds these up over time, between files, or to a coarser grid
+  ([\#4](https://github.com/hypertidy/L3bin/issues/4)).
+
 ## L3bin 0.3.0
 
 - New
