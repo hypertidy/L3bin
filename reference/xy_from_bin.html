@@ -50,7 +50,7 @@ polygons.</p>
 <span></span>
 <span><span class="fu">rct_from_bin</span><span class="op">(</span><span class="va">bin</span>, <span class="va">NUMROWS</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">polygon_from_bin</span><span class="op">(</span><span class="va">bin</span>, <span class="va">NUMROWS</span>, tolerance <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">polygon_from_bin</span><span class="op">(</span><span class="va">bin</span>, <span class="va">NUMROWS</span>, tolerance <span class="op">=</span> <span class="cn">NULL</span>, nodes <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -67,7 +67,11 @@ polygons.</p>
 
 <dt id="arg-tolerance">tolerance<a class="anchor" aria-label="anchor" href="#arg-tolerance"></a></dt>
 <dd><p>largest distance in metres allowed between a parallel and the
-great circles that follow it, or <code>NULL</code> for only the four corners</p></dd>
+great circles that follow it, or <code>NULL</code> to not add points</p></dd>
+
+
+<dt id="arg-nodes">nodes<a class="anchor" aria-label="anchor" href="#arg-nodes"></a></dt>
+<dd><p>include the corners of bins in the adjacent rows?</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -90,6 +94,12 @@ Set <code>tolerance</code> in <code>polygon_from_bin()</code> to add points alon
 as many as needed for great circles between them to stay that close to the
 parallel. The east and west edges are meridians, which are great circles
 already.</p>
+<p>Bins in adjacent rows don't line up, so a bin edge along a parallel usually has
+corners of other bins part way along it. With <code>nodes = TRUE</code> those are included
+in the polygon. Bins then share whole edges with their neighbours, with exactly
+the same coordinates (also when <code>tolerance</code> is used), as needed for topology
+tools such as wkpool. The seam at longitude 180 is still two separate edges, at
+-180 and 180.</p>
 <p>To reproject bins, use <code>tolerance</code> and then <code>bigcurve::densify()</code>, which adds
 the points needed for a particular map projection. The transformation can be
 done with <code><a href="https://paleolimbot.github.io/wk/reference/wk_transform.html" class="external-link">wk::wk_transform()</a></code> and <code>PROJ::proj_trans_create()</code>.</p>
@@ -120,6 +130,9 @@ matrix</p></div>
 <span class="r-in"><span><span class="fu">polygon_from_bin</span><span class="op">(</span><span class="fl">4</span>, <span class="fl">12</span>, tolerance <span class="op">=</span> <span class="fl">50000</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;wk_wkb[1] with CRS=OGC:CRS84&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;POLYGON ((-180 -75, -160 -75, -140 -75, -140 -60, -160 -60, -180 -60...&gt;</span>
+<span class="r-in"><span><span class="fu">polygon_from_bin</span><span class="op">(</span><span class="fl">4</span>, <span class="fl">12</span>, nodes <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;wk_wkb[1] with CRS=OGC:CRS84&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] &lt;POLYGON ((-180 -75, -140 -75, -140 -60, -156 -60, -180 -60, -180 -75...&gt;</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

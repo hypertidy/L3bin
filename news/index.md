@@ -14,6 +14,14 @@
   great circles, such as s2 and bigcurve, keep the shape of the bins
   ([\#2](https://github.com/hypertidy/L3bin/issues/2)).
 
+- `polygon_from_bin(nodes = TRUE)` includes the corners of bins in
+  adjacent rows, so that neighbouring bins share exactly the same edges
+  and form a mesh in topology tools such as wkpool.
+
+- [`extent_from_bin()`](https://hypertidy.github.io/L3bin/reference/extent_from_bin.md)
+  now gives exactly the same coordinates for edges shared by
+  neighbouring bins. Previously they could differ by rounding error.
+
 - L3bin now imports the wk package.
 
 ## L3bin 0.2.0

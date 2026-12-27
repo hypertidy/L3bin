@@ -10,7 +10,7 @@ xy_from_bin(bin, NUMROWS)
 
 rct_from_bin(bin, NUMROWS)
 
-polygon_from_bin(bin, NUMROWS, tolerance = NULL)
+polygon_from_bin(bin, NUMROWS, tolerance = NULL, nodes = FALSE)
 ```
 
 ## Arguments
@@ -26,7 +26,11 @@ polygon_from_bin(bin, NUMROWS, tolerance = NULL)
 - tolerance:
 
   largest distance in metres allowed between a parallel and the great
-  circles that follow it, or `NULL` for only the four corners
+  circles that follow it, or `NULL` to not add points
+
+- nodes:
+
+  include the corners of bins in the adjacent rows?
 
 ## Value
 
@@ -62,6 +66,13 @@ along the parallels, only as many as needed for great circles between
 them to stay that close to the parallel. The east and west edges are
 meridians, which are great circles already.
 
+Bins in adjacent rows don't line up, so a bin edge along a parallel
+usually has corners of other bins part way along it. With `nodes = TRUE`
+those are included in the polygon. Bins then share whole edges with
+their neighbours, with exactly the same coordinates (also when
+`tolerance` is used), as needed for topology tools such as wkpool. The
+seam at longitude 180 is still two separate edges, at -180 and 180.
+
 To reproject bins, use `tolerance` and then `bigcurve::densify()`, which
 adds the points needed for a particular map projection. The
 transformation can be done with
@@ -96,4 +107,7 @@ polygon_from_bin(4, 12)
 polygon_from_bin(4, 12, tolerance = 50000)
 #> <wk_wkb[1] with CRS=OGC:CRS84>
 #> [1] <POLYGON ((-180 -75, -160 -75, -140 -75, -140 -60, -160 -60, -180 -60...>
+polygon_from_bin(4, 12, nodes = TRUE)
+#> <wk_wkb[1] with CRS=OGC:CRS84>
+#> [1] <POLYGON ((-180 -75, -140 -75, -140 -60, -156 -60, -180 -60, -180 -75...>
 ```

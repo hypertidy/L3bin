@@ -276,6 +276,37 @@ c(sum(fine$n), sum(coarse$n))
 #> [1] 10000 10000
 ```
 
+### Bins as a mesh
+
+Bins in adjacent rows don’t line up, so the polygons of neighbouring
+bins don’t usually have the same corners. Use `nodes = TRUE` to include
+the corners from adjacent rows. Neighbouring bins then share exactly the
+same edges, and [wkpool](https://github.com/hypertidy/wkpool) can treat
+them as a mesh.
+
+``` r
+
+library(wkpool)
+nr <- 24
+## a bin, its neighbours, and their neighbours
+bin <- bin_from_lonlat(147, -42, nr)
+for (i in 1:2) bin <- unique(c(bin, unlist(neighbours_from_bin(bin, nr))))
+
+pool <- merge_coincident(establish_topology(polygon_from_bin(bin, nr, nodes = TRUE)))
+
+## edges inside the region are used by two bins, in opposite directions
+edge <- pool_segments(pool)
+inside <- paste(edge$.vx0, edge$.vx1) %in% paste(edge$.vx1, edge$.vx0)
+
+plot(rct_from_bin(bin, nr), border = "grey70")
+plot(arcs_to_wkb(pool[!inside]), add = TRUE, col = "firebrick", lwd = 3)
+```
+
+![](reference/figures/README-mesh-1.png)
+
+For the whole globe use `merge_coincident(pool, period_x = 360)` to join
+the seam at longitude 180.
+
 ## Code of Conduct
 
 Please note that the L3bin project is released with a [Contributor Code
