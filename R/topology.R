@@ -1,41 +1,6 @@
 ## Column and row indexes here are exact: products of integers held as doubles,
 ## not longitudes, so there is no rounding at bin edges.
 
-## integer ceiling of a / b
-.ceiling_div <- function(a, b) -((-a) %/% b)
-
-## all values of the ranges from[i]:to[i], with the index i of each
-.seq_ranges <- function(from, to) {
-  n <- to - from + 1
-  index <- rep(seq_along(from), n)
-  list(index = index, value = from[index] + sequence(n) - 1)
-}
-
-## integer if the grid allows it
-.as_bin <- function(bin, grid) {
-  if (grid$totbins <= .Machine$integer.max) as.integer(bin) else bin
-}
-
-.check_bin <- function(bin, grid) {
-  bad <- !is.na(bin) & (bin < 1 | bin > grid$totbins | bin != trunc(bin))
-  if (any(bad)) {
-    stop("invalid bin, must be whole numbers from 1 to ", grid$totbins,
-         " for NUMROWS = ", grid$NUMROWS)
-  }
-}
-
-.check_factor <- function(factor) {
-  if (length(factor) != 1L || is.na(factor) || factor < 1 || factor != trunc(factor)) {
-    stop("invalid factor, must be a single positive whole number")
-  }
-}
-
-## list of the values for each of 1:n
-.split_index <- function(value, index, n) {
-  unname(split(value, factor(index, levels = seq_len(n))))
-}
-
-
 #' Neighbouring bins from bin number
 #'
 #' Find the bins adjacent to each bin, treating the grid as a closed sphere.
@@ -138,6 +103,7 @@ neighbours_from_bin <- function(bin, NUMROWS, corners = FALSE) {
 #' tapply(n, parent_from_bin(seq_along(n), 24), sum)
 parent_from_bin <- function(bin, NUMROWS, factor = 2) {
   .check_factor(factor)
+  .check_numrows(NUMROWS)
   if (NUMROWS %% factor != 0) stop("NUMROWS must be a multiple of factor")
   grid <- L3bin(NUMROWS)
   .check_bin(bin, grid)

@@ -2,18 +2,35 @@
 % Please edit documentation in R/L3bin.R
 \name{L3bin}
 \alias{L3bin}
-\title{Set up the basic values for the bin scheme for given number of rows.}
+\title{Initialize values for a particular binning}
 \usage{
 L3bin(NUMROWS = 2160)
 }
 \arguments{
-\item{NUMROWS}{relevant number of L3 bin rows}
+\item{NUMROWS}{number of rows in the grid}
+}
+\value{
+list with elements
+\itemize{
+\item \code{NUMROWS} number of rows
+\item \code{latbin} centre latitude of each row, from south to north
+\item \code{numbin} number of bins in each row
+\item \code{basebin} bin number of the first bin in each row
+\item \code{totbins} total number of bins
+}
 }
 \description{
+Set up the basic values for the bin scheme for given number of rows.
+}
+\details{
+Bin numbers in this package are integers for grids of up to 41068 rows. Larger
+grids have more bins than the largest integer, \code{2^31 - 1}, and their bin
+numbers are doubles.
+
 This function previously lived in sosoc/croc where it is called initbin
 }
 \examples{
-L3bin(1024)
+str(L3bin(1024))
 }
 \references{
 NASA OBPG, Integerized Sinusoidal Binning Scheme for Level 3 Data,

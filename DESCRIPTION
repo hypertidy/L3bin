@@ -4,8 +4,12 @@ Version: 0.1.0
 Authors@R: 
    c(person("Michael D.","Sumner", role = c("aut", "cre"), email = "mdsumner@gmail.com"), 
     person("NASA's OceanColor Web", role = c("ctb", "cph")))
-Description: The NASA Ocean Biology processing Group L3 bin scheme, based on the sinusoidal map projection. Pseudo
- code for the binning scheme was published in  Appendix A of NASA Technical Memorandum 104566, Vol. 32., listed in URL. 
+Description: The NASA Ocean Biology Processing Group (OBPG) Level 3 bin scheme,
+    a global grid of near equal area bins based on the sinusoidal map projection.
+    Converts between longitude and latitude and bin number, and finds bin
+    boundaries, neighbours, and parent and child bins between grid resolutions.
+    Pseudo code for the binning scheme was published in Appendix A of NASA
+    Technical Memorandum 104566, Vol. 32, listed in URL.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)

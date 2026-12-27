@@ -120,3 +120,70 @@ test_that("crop_bins works for extents smaller than a bin", {
     expect_true(bin_from_lonlat(10.005, lat + 0.005, 24) %in% cb)
   }
 })
+
+test_that("longitudes wrap and latitudes clamp", {
+  nr <- 24
+  lon <- c(-175, -20, 0, 100, 175)
+  for (shift in c(-720, -360, 360, 720)) {
+    expect_equal(bin_from_lonlat(lon + shift, 10, nr), bin_from_lonlat(lon, 10, nr))
+  }
+  expect_equal(bin_from_lonlat(540, 10, nr), bin_from_lonlat(180, 10, nr))
+  expect_equal(bin_from_lonlat(-540, 10, nr), bin_from_lonlat(-180, 10, nr))
+  expect_equal(bin_from_lonlat(5, c(-120, 95), nr), bin_from_lonlat(5, c(-90, 90), nr))
+  g <- L3bin(nr)
+  expect_equal(crop_bins(g, c(170, 190, -50, -40)), crop_bins(g, c(170, -170, -50, -40)))
+  expect_equal(crop_bins(g, c(0, 360, -90, 90)), seq_len(g$totbins))
+})
+
+test_that("lon and lat are recycled, and missing values propagate", {
+  expect_equal(bin_from_lonlat(c(0, 180), 0, 12), bin_from_lonlat(c(0, 180), c(0, 0), 12))
+  expect_equal(bin_from_lonlat(0, c(-10, 10), 12), bin_from_lonlat(c(0, 0), c(-10, 10), 12))
+  expect_equal(bin_from_lonlat(numeric(), 0, 12), integer())
+  expect_equal(is.na(bin_from_lonlat(c(NA, 1, 1), c(1, NA, 1), 12)), c(TRUE, TRUE, FALSE))
+  expect_equal(is.na(lonlat_from_bin(c(1, NA), 12)[, "lon"]), c(FALSE, TRUE))
+  expect_equal(is.na(extent_from_bin(c(1, NA), 12)[, "xmin"]), c(FALSE, TRUE))
+})
+
+test_that("invalid bins and NUMROWS are errors", {
+  for (bad in list(0, -1, L3bin(12)$totbins + 1, 1.5)) {
+    expect_error(lonlat_from_bin(bad, 12), "invalid bin")
+    expect_error(extent_from_bin(bad, 12), "invalid bin")
+  }
+  for (bad in list(0, -1, 2.5, NA, "a", c(2, 3), Inf)) {
+    expect_error(L3bin(bad), "invalid NUMROWS")
+  }
+})
+
+test_that("grids with more bins than the largest integer work", {
+  expect_lte(L3bin(41068)$totbins, .Machine$integer.max)
+  expect_gt(L3bin(41069)$totbins, .Machine$integer.max)
+  nr <- 43200
+  bins <- c(1, 2^31 - 1, 2^31, 2.3e9, L3bin(nr)$totbins)
+  ll <- lonlat_from_bin(bins, nr)
+  expect_equal(bin_from_lonlat(ll[, 1], ll[, 2], nr), bins)
+  ex <- extent_from_bin(bins, nr)
+  expect_true(all(ex[, 1] < ll[, 1] & ll[, 1] < ex[, 2]))
+  p <- parent_from_bin(bins, nr)
+  expect_true(all(mapply(`%in%`, bins, children_from_bin(p, nr / 2))))
+})
+
+test_that("crop_bins includes every bin that overlaps the extent", {
+  nr <- 24
+  g <- L3bin(nr)
+  ex <- extent_from_bin(seq_len(g$totbins), nr)
+  for (e in list(c(100, 110, -50, -45), c(-20, 30, -60, -10), c(-3, 3, 70, 90),
+                 c(10, 10.1, 7.4, 7.6))) {
+    overlap <- which(ex[, 1] < e[2] & ex[, 2] > e[1] & ex[, 3] < e[4] & ex[, 4] > e[3])
+    expect_true(all(overlap %in% crop_bins(g, e)))
+  }
+})
+
+test_that("bins match the NASA reference code", {
+  # values from the Perl code in inst/l3bins/l3bins.md
+  lon <- c(147, -180, 180, 190, -190, 12.5)
+  lat <- c(-42, -90, 90, 0, 0, 67.3)
+  expect_equal(bin_from_lonlat(lon, lat, 180),
+               c(7070, 1, 41252, 20637, 20977, 39687))
+  expect_equal(bin_from_lonlat(lon, lat, 4320),
+               c(3936835, 1, 23761676, 11881079, 11889239, 22842481))
+})
