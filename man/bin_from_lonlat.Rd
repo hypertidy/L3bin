@@ -14,12 +14,18 @@ bin_from_lonlat(lon, lat, NUMROWS)
 \item{NUMROWS}{number of rows in the grid}
 }
 \value{
-integer vector of bin number
+vector of bin numbers, integer unless the grid has too many bins (see
+\code{\link[=L3bin]{L3bin()}}), and \code{NA} where \code{lon} or \code{lat} is missing
 }
 \description{
 Bin number from longitude and latitude for a given grid with NUMROWS unique latitudes.
 }
 \details{
+Longitudes outside \verb{[-180, 180]} are wrapped, and latitudes outside \verb{[-90, 90]}
+are clamped, as in the NASA reference code. Longitude 180 belongs to the last
+bin of its row, and -180 to the first. \code{lon} and \code{lat} are recycled to the
+same length.
+
 This function previously lived in sosoc/croc where it is called lonlat2bin
 }
 \examples{

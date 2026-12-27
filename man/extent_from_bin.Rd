@@ -2,23 +2,24 @@
 % Please edit documentation in R/L3bin.R
 \name{extent_from_bin}
 \alias{extent_from_bin}
-\title{Calculate bin boundaries from bin number}
+\title{Bin boundaries from bin number}
 \usage{
 extent_from_bin(bin, NUMROWS)
 }
 \arguments{
 \item{bin}{bin number}
 
-\item{NUMROWS}{relevant number of L3 bin rows}
+\item{NUMROWS}{number of rows in the grid}
 }
 \value{
-matrix of extent columns xmin,xmax,ymin,ymax -
+matrix with columns xmin, xmax, ymin, ymax (\code{NA} where \code{bin} is missing)
 }
 \description{
-Calculate bin boundaries from bin number
+Calculate the longitude and latitude edges of bins from bin number.
 }
 \details{
-Bin boundaries are the xmin, xmax, ymin, ymax edge of each bin  - compare to the output of \verb{ }lonlat_from_bin` which returns only the centre of each bin.
+Compare to \code{\link[=lonlat_from_bin]{lonlat_from_bin()}}, which returns only the centre of each bin.
+
 This function previously lived in sosoc/croc where it is called bin2bounds
 }
 \examples{

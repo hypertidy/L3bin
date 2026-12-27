@@ -9,10 +9,11 @@ lonlat_from_bin(bins, NUMROWS)
 \arguments{
 \item{bins}{bin number}
 
-\item{NUMROWS}{number of rows in this grid}
+\item{NUMROWS}{number of rows in the grid}
 }
 \value{
-matrix of longitude, latitude the centre coordinate of the bin
+matrix of the centre of each bin, with columns lon, lat (\code{NA} where
+\code{bins} is missing)
 }
 \description{
 Generate longitude and latitude coordinates from bin number.

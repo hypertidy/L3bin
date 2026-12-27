@@ -11,8 +11,12 @@ row_from_lat(lat, NUMROWS)
 
 \item{NUMROWS}{number of rows in the grid}
 }
+\value{
+vector of row numbers
+}
 \description{
-Row is 1-based, and starts at the southern-most row.
+Row is 1-based, and starts at the southern-most row. Latitudes outside
+\verb{[-90, 90]} are clamped to that range.
 }
 \details{
 This function previously lived in sosoc/croc where it is called .lat2row.
