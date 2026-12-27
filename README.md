@@ -139,39 +139,53 @@ bin_from_lonlat(147, -42, nr)
 #> [1] 45
 ```
 
-Using the crop from above, reproject after densifying (safely) with sf
+## Geometry
+
+`xy_from_bin()`, `rct_from_bin()` and `polygon_from_bin()` create
+[wk](https://paleolimbot.github.io/wk/) geometry vectors, which sf and
+other packages can convert.
 
 ``` r
-nr <- 96
-bins <- L3bin(nr)
-ex <- extent_from_bin(1:bins$totbins, nr)
-lbins <- crop_bins(bins, extent = c(100, 180, -90, -20))
-ex <- extent_from_bin(lbins, nr)
+rct_from_bin(1:3, 12)
+#> <wk_rct[3] with CRS=OGC:CRS84>
+#> [1] [-180 -90 -60 -75] [ -60 -90  60 -75] [  60 -90 180 -75]
 
-## generally sf a bad idea because 4 numbers xmin,xmax,ymin,ymax become 10
-## and we could use mesh3d or similar from silicate (SC0), but here's an example
-## just to show a projected set of the bins
-to_sf <- function(ex, crs = "OGC:CRS84") {
-  idx <- c(1, 2, 2, 1, 1, 
-           3, 3, 4, 4, 3)
-  proto <- sf::st_polygon(list(cbind(0, c(1:4, 1))))
-  sf::st_sfc(lapply(split(t(ex), rep(1:nrow(ex), each = 4L)), 
-         function(.x) {
-           proto[[1L]][] <- .x[idx]
-           proto
-         }), crs = crs)
+sf::st_as_sfc(rct_from_bin(1:3, 12))
+#> Geometry set for 3 features 
+#> Geometry type: POLYGON
+#> Dimension:     XY
+#> Bounding box:  xmin: -180 ymin: -90 xmax: 180 ymax: -75
+#> Geodetic CRS:  WGS 84 (CRS84)
+#> POLYGON ((-180 -90, -60 -90, -60 -75, -180 -75,...
+#> POLYGON ((-60 -90, 60 -90, 60 -75, -60 -75, -60...
+#> POLYGON ((60 -90, 180 -90, 180 -75, 60 -75, 60 ...
+```
+
+To reproject bins, their edges need extra points in two different ways:
+
+- The north and south edges are parallels, but tools that work on the
+  sphere read an edge as a great circle. `polygon_from_bin()` has a
+  `tolerance` in metres to add points along the parallels.
+- Any edge might be curved in the map projection.
+  [bigcurve](https://hypertidy.github.io/bigcurve/) adds only the points
+  that a projection needs.
+
+[PROJ](https://hypertidy.github.io/PROJ/) then provides the
+transformation for `wk::wk_transform()`.
+
+``` r
+reproject_bins <- function(bin, NUMROWS, crs, tolerance = 1000) {
+  pool <- wkpool::establish_topology(polygon_from_bin(bin, NUMROWS, tolerance = tolerance))
+  pool <- bigcurve::densify(wkpool::merge_coincident(pool), crs, tolerance = tolerance)
+  trans <- PROJ::proj_trans_create("OGC:CRS84", crs)
+  wk::wk_set_crs(wk::wk_transform(wkpool::cycles_to_wkb(pool), trans), crs)
 }
-sf::sf_use_s2(FALSE)
-#> Spherical geometry (s2) switched off
-segit <- function(x, dx = 111111) {
-  crs <- sf::st_crs(x)
-  sf::st_set_crs(sf::st_segmentize(sf::st_set_crs(x, NA), dx), crs)
-}  
+
 prj <- "+proj=laea +lat_0=-80"
-## dx is 1 degree in straightforward sense
-plot(sf::st_transform(segit(to_sf(ex), 11111), prj))
-mm <- reproj::reproj(do.call(cbind, maps::map(plot = FALSE)[1:2]), prj, source = "+proj=longlat")[,1:2]
-lines(mm)
+nr <- 24
+bins <- crop_bins(L3bin(nr), extent = c(100, 180, -90, -20))
+plot(reproject_bins(bins, nr, prj))
+lines(PROJ::proj_trans(do.call(cbind, maps::map(plot = FALSE)[1:2]), prj, source = "OGC:CRS84"))
 ```
 
 <img src="man/figures/README-reproj-1.png" alt="" width="100%" />

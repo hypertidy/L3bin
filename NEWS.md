@@ -1,3 +1,13 @@
+# L3bin (development version)
+
+* New `xy_from_bin()`, `rct_from_bin()` and `polygon_from_bin()` create geometry
+  vectors of bins with the wk package, for conversion to sf and other formats.
+  `polygon_from_bin()` can add points along the parallels, so that tools which
+  read edges as great circles, such as s2 and bigcurve, keep the shape of the
+  bins (#2).
+
+* L3bin now imports the wk package.
+
 # L3bin 0.2.0
 
 * New `neighbours_from_bin()` finds the bins adjacent to a bin, wrapping across
