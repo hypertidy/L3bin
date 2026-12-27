@@ -3,13 +3,13 @@
 ## All functions
 
 - [`L3bin()`](https://hypertidy.github.io/L3bin/reference/L3bin.md) :
-  Set up the basic values for the bin scheme for given number of rows.
+  Initialize values for a particular binning
 - [`bin_from_lonlat()`](https://hypertidy.github.io/L3bin/reference/bin_from_lonlat.md)
   : Generate bin number from longitude latitude.
 - [`crop_bins()`](https://hypertidy.github.io/L3bin/reference/crop_bins.md)
   : Crop L3 init object with an extent
 - [`extent_from_bin()`](https://hypertidy.github.io/L3bin/reference/extent_from_bin.md)
-  : Calculate bin boundaries from bin number
+  : Bin boundaries from bin number
 - [`lonlat_from_bin()`](https://hypertidy.github.io/L3bin/reference/lonlat_from_bin.md)
   : Longitude and latitude from bin number.
 - [`neighbours_from_bin()`](https://hypertidy.github.io/L3bin/reference/neighbours_from_bin.md)

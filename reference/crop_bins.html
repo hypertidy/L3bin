@@ -60,7 +60,7 @@
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>integer vector of bins, in increasing order</p>
+    <p>vector of bin numbers, in increasing order</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -69,7 +69,8 @@ south, and by one bin at each end of every row, without padding across the
 seam at longitude 180.</p>
 <p>If <code>xmin</code> is greater than <code>xmax</code> the extent crosses the seam, so
 <code>c(170, -170, -50, -40)</code> is the 20 degree wide region centred on longitude
-180. Longitudes outside <code>[-180, 180]</code> are clamped to that range.</p>
+180. Longitudes outside <code>[-180, 180]</code> are wrapped, so <code>c(170, 190, -50, -40)</code>
+is the same region.</p>
 <p>This function previously lived in sosoc/croc where it is called crop_init</p>
     </div>
 

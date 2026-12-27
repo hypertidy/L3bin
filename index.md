@@ -2,7 +2,7 @@
 
 The goal of L3bin is to provide the [Integerized Sinusoidal Binning
 Scheme](https://hypertidy.github.io/L3bin/articles/l3bins.html) used by
-NASA’s Ocean Biology processing Group for Level 3 data.
+NASA’s Ocean Biology Processing Group for Level 3 data.
 
 The scheme is described on NASA OBPG’s page *Integerized Sinusoidal
 Binning Scheme for Level 3 Data*. The original page
@@ -82,7 +82,7 @@ points(lonlat_from_bin(1:bins$totbins,  NUMROWS = nr))
 It should be clear that while we can easily up the detail and obtain
 very large numbers of bins, it’s much smarter to keep things lazy and
 not materialize the actual bin numbers, boundary extents, or centre
-points. It very quickly can become unwieldly. For example, the base
+points. It very quickly can become unwieldy. For example, the base
 resolution of SeaWiFS L3 bins in 1998 was a NUMROWS of 2160, which means
 a lot of unnecessary storage. Much better to avoid that when the
 functions provide the capability we need without generating the grid
@@ -101,21 +101,21 @@ nbins_2160 * 4 / 1e6
 nbins_2160 * 4 * 8/ 1e6
 #> [1] 190.0935
 
-## another 50Mb just for the centre coordinates
-nbins_2160 * 8 / 1e6
-#> [1] 47.52338
+## another 95Mb just for the centre coordinates
+nbins_2160 * 2 * 8 / 1e6
+#> [1] 95.04675
 ```
 
-A grid with 2160 rows represents approximately 9.28km^2 in bin area, and
-we may have much higher resolution that that for modern tasks. L3bin
-provides a simple core for this binning scheme.
+A grid with 2160 rows has bins approximately 9.28km across (about 86km^2
+in area), and we may have much higher resolution than that for modern
+tasks. L3bin provides a simple core for this binning scheme.
 
-### Warning
+### Large grids
 
-The bin number is currently stored as an integer, so beyond ~41000 rows
-this will overflow and we’d need to use a larger type to store it. Let
-us know if you need this, or encounter problems. 41000 rows is near a
-500m bin size, which is the resolution of GEBCO 2021 for example.
+Bin numbers are integers up to 41068 rows, close to a 500m bin size.
+Beyond that there are more bins than the largest integer, so bin numbers
+are returned as doubles. For example 43200 rows, the resolution of GEBCO
+2021, has more than 2 billion bins.
 
 Get lonlat from bin and vice versa.
 
@@ -175,6 +175,86 @@ lines(mm)
 ```
 
 ![](reference/figures/README-reproj-1.png)
+
+## Neighbours, parents and children
+
+[`neighbours_from_bin()`](https://hypertidy.github.io/L3bin/reference/neighbours_from_bin.md)
+finds the bins adjacent to a bin. Rows wrap across the seam at longitude
+180, and the three bins in a polar row are neighbours of each other.
+
+``` r
+
+nr <- 12
+ex <- extent_from_bin(1:L3bin(nr)$totbins, nr)
+bin <- bin_from_lonlat(c(-179, 20), c(-40, 20), nr)
+(nb <- neighbours_from_bin(bin, nr))
+#> [[1]]
+#> [1] 13 29 46 47 48
+#> 
+#> [[2]]
+#> [1] 106 107 128 130 149 150
+
+plot(range(ex[,1:2]), range(ex[,3:4]), type = "n", asp = 1, xlab = "lon", ylab = "lat")
+fill <- rep(NA, nrow(ex))
+fill[unlist(nb)] <- "grey80"
+fill[bin] <- "firebrick"
+rect(ex[,1], ex[,3], ex[,2], ex[,4], col = fill)
+```
+
+![](reference/figures/README-neighbours-1.png)
+
+Use `corners = TRUE` to include the bins that touch only at a corner.
+
+[`parent_from_bin()`](https://hypertidy.github.io/L3bin/reference/parent_from_bin.md)
+and
+[`children_from_bin()`](https://hypertidy.github.io/L3bin/reference/parent_from_bin.md)
+relate grids where the number of rows differs by an integer factor. Rows
+nest exactly but bins don’t, so a bin belongs to the parent that
+contains its centre.
+
+``` r
+
+children_from_bin(bin, nr)
+#> [[1]]
+#> [1] 108 109 144 145
+#> 
+#> [[2]]
+#> [1] 487 488 530 531
+parent_from_bin(bin, nr)
+#> [1]  4 30
+```
+
+Every bin has exactly one parent, so stored sums and counts can be
+aggregated to a coarser grid without going back to the original data.
+The totals are preserved, but individual bins only approximate binning
+the original data at the coarser resolution.
+
+``` r
+
+set.seed(1)
+lon <- runif(1e4, -180, 180)
+lat <- asin(runif(1e4, -1, 1)) * 180 / pi
+value <- cos(lat * pi / 180)
+
+## sum and count in each bin at 24 rows
+bin24 <- bin_from_lonlat(lon, lat, 24)
+fine <- aggregate(cbind(sum = value, n = 1) ~ bin, data.frame(bin = bin24), sum)
+
+## then aggregate those to 12 rows
+fine$parent <- parent_from_bin(fine$bin, 24)
+coarse <- aggregate(cbind(sum, n) ~ parent, fine, sum)
+coarse$mean <- coarse$sum / coarse$n
+head(coarse)
+#>   parent       sum  n      mean
+#> 1      1 11.930982 66 0.1807725
+#> 2      2  8.625599 49 0.1760326
+#> 3      3 10.212369 57 0.1791644
+#> 4      4 22.029472 58 0.3798185
+#> 5      5 19.625772 48 0.4088703
+#> 6      6 20.251212 52 0.3894464
+c(sum(fine$n), sum(coarse$n))
+#> [1] 10000 10000
+```
 
 ## Code of Conduct
 

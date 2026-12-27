@@ -64,11 +64,16 @@
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>integer vector of bin number</p>
+    <p>vector of bin numbers, integer unless the grid has too many bins (see
+<code><a href="L3bin.html">L3bin()</a></code>), and <code>NA</code> where <code>lon</code> or <code>lat</code> is missing</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>This function previously lived in sosoc/croc where it is called lonlat2bin</p>
+    <p>Longitudes outside <code>[-180, 180]</code> are wrapped, and latitudes outside <code>[-90, 90]</code>
+are clamped, as in the NASA reference code. Longitude 180 belongs to the last
+bin of its row, and -180 to the first. <code>lon</code> and <code>lat</code> are recycled to the
+same length.</p>
+<p>This function previously lived in sosoc/croc where it is called lonlat2bin</p>
     </div>
 
     <div class="section level2">

@@ -25,9 +25,16 @@ bin_from_lonlat(lon, lat, NUMROWS)
 
 ## Value
 
-integer vector of bin number
+vector of bin numbers, integer unless the grid has too many bins (see
+[`L3bin()`](https://hypertidy.github.io/L3bin/reference/L3bin.md)), and
+`NA` where `lon` or `lat` is missing
 
 ## Details
+
+Longitudes outside `[-180, 180]` are wrapped, and latitudes outside
+`[-90, 90]` are clamped, as in the NASA reference code. Longitude 180
+belongs to the last bin of its row, and -180 to the first. `lon` and
+`lat` are recycled to the same length.
 
 This function previously lived in sosoc/croc where it is called
 lonlat2bin

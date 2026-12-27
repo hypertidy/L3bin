@@ -1,6 +1,6 @@
-# Calculate bin boundaries from bin number
+# Bin boundaries from bin number
 
-Calculate bin boundaries from bin number
+Calculate the longitude and latitude edges of bins from bin number.
 
 ## Usage
 
@@ -16,18 +16,20 @@ extent_from_bin(bin, NUMROWS)
 
 - NUMROWS:
 
-  relevant number of L3 bin rows
+  number of rows in the grid
 
 ## Value
 
-matrix of extent columns xmin,xmax,ymin,ymax -
+matrix with columns xmin, xmax, ymin, ymax (`NA` where `bin` is missing)
 
 ## Details
 
-Bin boundaries are the xmin, xmax, ymin, ymax edge of each bin - compare
-to the output of ` `lonlat_from_bin\` which returns only the centre of
-each bin. This function previously lived in sosoc/croc where it is
-called bin2bounds
+Compare to
+[`lonlat_from_bin()`](https://hypertidy.github.io/L3bin/reference/lonlat_from_bin.md),
+which returns only the centre of each bin.
+
+This function previously lived in sosoc/croc where it is called
+bin2bounds
 
 ## Examples
 

@@ -16,11 +16,12 @@ lonlat_from_bin(bins, NUMROWS)
 
 - NUMROWS:
 
-  number of rows in this grid
+  number of rows in the grid
 
 ## Value
 
-matrix of longitude, latitude the centre coordinate of the bin
+matrix of the centre of each bin, with columns lon, lat (`NA` where
+`bins` is missing)
 
 ## Details
 

@@ -14,9 +14,31 @@
   relate bins between grids whose number of rows differs by an integer
   factor. Bins don’t nest exactly, so the relationship is by bin centre.
 
+- [`bin_from_lonlat()`](https://hypertidy.github.io/L3bin/reference/bin_from_lonlat.md)
+  now wraps longitudes outside `[-180, 180]` and clamps latitudes
+  outside `[-90, 90]`, as the NASA reference code does. Previously these
+  gave bins in the wrong place, or an error.
+
+- [`bin_from_lonlat()`](https://hypertidy.github.io/L3bin/reference/bin_from_lonlat.md)
+  no longer returns `NA` at longitude 180 when `lat` is recycled, as in
+  `bin_from_lonlat(c(0, 180), 0, 12)`.
+
+- Grids of more than 41068 rows now work. Their bin numbers are returned
+  as doubles, because they exceed the largest integer
+  ([\#3](https://github.com/hypertidy/L3bin/issues/3)).
+
+- [`lonlat_from_bin()`](https://hypertidy.github.io/L3bin/reference/lonlat_from_bin.md)
+  and
+  [`extent_from_bin()`](https://hypertidy.github.io/L3bin/reference/extent_from_bin.md)
+  now give an error for bin numbers that aren’t in the grid, and `NA`
+  for missing ones. Previously a bin of 0 misaligned the result.
+
+- [`L3bin()`](https://hypertidy.github.io/L3bin/reference/L3bin.md) now
+  gives an informative error if `NUMROWS` isn’t a positive whole number.
+
 - [`crop_bins()`](https://hypertidy.github.io/L3bin/reference/crop_bins.md)
-  now accepts extents that cross longitude 180, given with
-  `xmin > xmax`. Previously this was an error.
+  now accepts extents that cross longitude 180, given with `xmin > xmax`
+  (previously an error) or with longitudes beyond 180.
 
 - [`crop_bins()`](https://hypertidy.github.io/L3bin/reference/crop_bins.md)
   now pads the eastern end of each row by one bin, as it always has the

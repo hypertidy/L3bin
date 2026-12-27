@@ -20,7 +20,7 @@ crop_bins(x, extent)
 
 ## Value
 
-integer vector of bins, in increasing order
+vector of bin numbers, in increasing order
 
 ## Details
 
@@ -30,8 +30,8 @@ across the seam at longitude 180.
 
 If `xmin` is greater than `xmax` the extent crosses the seam, so
 `c(170, -170, -50, -40)` is the 20 degree wide region centred on
-longitude 180. Longitudes outside `[-180, 180]` are clamped to that
-range.
+longitude 180. Longitudes outside `[-180, 180]` are wrapped, so
+`c(170, 190, -50, -40)` is the same region.
 
 This function previously lived in sosoc/croc where it is called
 crop_init

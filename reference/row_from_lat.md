@@ -1,6 +1,7 @@
 # Latitude to row
 
-Row is 1-based, and starts at the southern-most row.
+Row is 1-based, and starts at the southern-most row. Latitudes outside
+`[-90, 90]` are clamped to that range.
 
 ## Usage
 
@@ -17,6 +18,10 @@ row_from_lat(lat, NUMROWS)
 - NUMROWS:
 
   number of rows in the grid
+
+## Value
+
+vector of row numbers
 
 ## Details
 
