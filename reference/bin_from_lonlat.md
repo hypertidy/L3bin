@@ -1,4 +1,4 @@
-# Generate bin number from longitude latitude.
+# Bin number from longitude and latitude
 
 Bin number from longitude and latitude for a given grid with NUMROWS
 unique latitudes.

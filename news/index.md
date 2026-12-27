@@ -2,6 +2,10 @@
 
 ## L3bin (development version)
 
+- New website articles: get started, bins as a discrete global grid,
+  geometry and reprojection, and statistics and maps. The README is now
+  a short introduction.
+
 - New
   [`grid_from_bin()`](https://hypertidy.github.io/L3bin/reference/bin_from_grid.md)
   creates a regular grid of values from values in bins, in longitude and

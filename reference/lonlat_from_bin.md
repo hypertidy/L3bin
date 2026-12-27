@@ -1,4 +1,4 @@
-# Longitude and latitude from bin number.
+# Longitude and latitude from bin number
 
 Generate longitude and latitude coordinates from bin number.
 

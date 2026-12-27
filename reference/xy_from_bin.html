@@ -17,10 +17,17 @@ polygons."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/L3bin.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/l3bins.html">Integerized Sinusoidal Binning Scheme for Level 3 Data</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/L3bin.html">Get started with L3bin</a></li>
+    <li><a class="dropdown-item" href="../articles/dggs.html">Bins as a discrete global grid</a></li>
+    <li><a class="dropdown-item" href="../articles/geometry.html">Geometry and reprojection</a></li>
+    <li><a class="dropdown-item" href="../articles/statistics.html">Statistics and maps</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>NASA documentation</h6></li>
+    <li><a class="dropdown-item" href="../articles/l3bins.html">Integerized Sinusoidal Binning Scheme for Level 3 Data</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -84,7 +91,7 @@ great circles that follow it, or <code>NULL</code> to not add points</p></dd>
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>The wk package provides lightweight geometry vectors that other packages
 understand, so the result can be converted with for example
-<code>sf::st_as_sfc()</code>. All have the longitude latitude coordinate reference system
+<code><a href="https://r-spatial.github.io/sf/reference/st_as_sfc.html" class="external-link">sf::st_as_sfc()</a></code>. All have the longitude latitude coordinate reference system
 <code><a href="https://paleolimbot.github.io/wk/reference/wk_crs_inherit.html" class="external-link">wk::wk_crs_longlat()</a></code>.</p>
 <p><code>rct_from_bin()</code> is the most compact way to store bin boundaries.</p>
 <p>The north and south edges of a bin are parallels of latitude, but tools that
@@ -100,7 +107,7 @@ in the polygon. Bins then share whole edges with their neighbours, with exactly
 the same coordinates (also when <code>tolerance</code> is used), as needed for topology
 tools such as wkpool. The seam at longitude 180 is still two separate edges, at
 -180 and 180.</p>
-<p>To reproject bins, use <code>tolerance</code> and then <code>bigcurve::densify()</code>, which adds
+<p>To reproject bins, use <code>tolerance</code> and then <code><a href="https://hypertidy.github.io/bigcurve/reference/densify.html" class="external-link">bigcurve::densify()</a></code>, which adds
 the points needed for a particular map projection. The transformation can be
 done with <code><a href="https://paleolimbot.github.io/wk/reference/wk_transform.html" class="external-link">wk::wk_transform()</a></code> and <code><a href="https://hypertidy.github.io/PROJ/reference/proj_trans_create.html" class="external-link">PROJ::proj_trans_create()</a></code>.</p>
     </div>

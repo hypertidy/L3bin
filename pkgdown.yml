@@ -2,8 +2,12 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  articles/dggs: dggs.html
+  articles/geometry: geometry.html
+  articles/L3bin: L3bin.html
   articles/l3bins: l3bins.html
-last_built: 2026-12-27T21:41Z
+  articles/statistics: statistics.html
+last_built: 2026-12-27T21:54Z
 urls:
   reference: https://hypertidy.github.io/L3bin/reference
   article: https://hypertidy.github.io/L3bin/articles

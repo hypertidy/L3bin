@@ -1,4 +1,4 @@
-# Crop L3 init object with an extent
+# Bins within an extent
 
 Crop L3 list, returns bins that fall within the extent.
 

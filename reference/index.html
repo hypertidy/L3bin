@@ -15,10 +15,17 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/L3bin.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/l3bins.html">Integerized Sinusoidal Binning Scheme for Level 3 Data</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/L3bin.html">Get started with L3bin</a></li>
+    <li><a class="dropdown-item" href="../articles/dggs.html">Bins as a discrete global grid</a></li>
+    <li><a class="dropdown-item" href="../articles/geometry.html">Geometry and reprojection</a></li>
+    <li><a class="dropdown-item" href="../articles/statistics.html">Statistics and maps</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>NASA documentation</h6></li>
+    <li><a class="dropdown-item" href="../articles/l3bins.html">Integerized Sinusoidal Binning Scheme for Level 3 Data</a></li>
   </ul></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -36,9 +43,9 @@
     </div>
 
     <div class="section level2">
-      <h2 id="all-functions">All functions<a class="anchor" aria-label="anchor" href="#all-functions"></a></h2>
+      <h2 id="grid">Grid<a class="anchor" aria-label="anchor" href="#grid"></a></h2>
 
-
+      <div class="section-desc"><p>The bin scheme for a number of rows.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -50,35 +57,37 @@
           <code><a href="L3bin.html">L3bin()</a></code>
 
         </dt>
-        <dd>Initialize values for a particular binning</dd>
-
-        <dt>
-
-          <code><a href="bin_from_grid.html">bin_from_grid()</a></code> <code><a href="bin_from_grid.html">grid_from_bin()</a></code>
-
-        </dt>
-        <dd>Bins on a regular grid</dd>
-
-        <dt>
-
-          <code><a href="bin_from_lonlat.html">bin_from_lonlat()</a></code>
-
-        </dt>
-        <dd>Generate bin number from longitude latitude.</dd>
-
-        <dt>
-
-          <code><a href="bin_stats.html">bin_stats()</a></code> <code><a href="bin_stats.html">combine_stats()</a></code>
-
-        </dt>
-        <dd>Bin statistics that can be combined</dd>
+        <dd>Bin scheme for a number of rows</dd>
 
         <dt>
 
           <code><a href="crop_bins.html">crop_bins()</a></code>
 
         </dt>
-        <dd>Crop L3 init object with an extent</dd>
+        <dd>Bins within an extent</dd>
+      </dl></div><div class="section level2">
+      <h2 id="lookup">Lookup<a class="anchor" aria-label="anchor" href="#lookup"></a></h2>
+
+      <div class="section-desc"><p>Convert between longitude and latitude and bins.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="bin_from_lonlat.html">bin_from_lonlat()</a></code>
+
+        </dt>
+        <dd>Bin number from longitude and latitude</dd>
+
+        <dt>
+
+          <code><a href="lonlat_from_bin.html">lonlat_from_bin()</a></code>
+
+        </dt>
+        <dd>Longitude and latitude from bin number</dd>
 
         <dt>
 
@@ -89,12 +98,21 @@
 
         <dt>
 
-          <code><a href="lonlat_from_bin.html">lonlat_from_bin()</a></code>
+          <code><a href="row_from_lat.html">row_from_lat()</a></code>
 
         </dt>
-        <dd>Longitude and latitude from bin number.</dd>
+        <dd>Latitude to row</dd>
+      </dl></div><div class="section level2">
+      <h2 id="neighbours-and-resolutions">Neighbours and resolutions<a class="anchor" aria-label="anchor" href="#neighbours-and-resolutions"></a></h2>
 
-        <dt>
+      <div class="section-desc"><p>Relate bins to each other, and to finer and coarser grids.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
 
           <code><a href="neighbours_from_bin.html">neighbours_from_bin()</a></code>
 
@@ -107,22 +125,57 @@
 
         </dt>
         <dd>Parent and child bins between grid resolutions</dd>
+      </dl></div><div class="section level2">
+      <h2 id="geometry">Geometry<a class="anchor" aria-label="anchor" href="#geometry"></a></h2>
 
-        <dt>
+      <div class="section-desc"><p>Bins as geometry vectors, for sf and other packages.</p></div>
 
-          <code><a href="row_from_lat.html">row_from_lat()</a></code>
+      <dl></dl></div><div class="section level2">
 
-        </dt>
-        <dd>Latitude to row</dd>
 
-        <dt>
+
+
+      <dl><dt>
 
           <code><a href="xy_from_bin.html">xy_from_bin()</a></code> <code><a href="xy_from_bin.html">rct_from_bin()</a></code> <code><a href="xy_from_bin.html">polygon_from_bin()</a></code>
 
         </dt>
         <dd>Bins as geometry vectors</dd>
+      </dl></div><div class="section level2">
+      <h2 id="statistics">Statistics<a class="anchor" aria-label="anchor" href="#statistics"></a></h2>
+
+      <div class="section-desc"><p>Summaries of values in bins that can be added up later.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="bin_stats.html">bin_stats()</a></code> <code><a href="bin_stats.html">combine_stats()</a></code>
+
+        </dt>
+        <dd>Bin statistics that can be combined</dd>
+      </dl></div><div class="section level2">
+      <h2 id="rasters">Rasters<a class="anchor" aria-label="anchor" href="#rasters"></a></h2>
+
+      <div class="section-desc"><p>Regular grids of pixels from bins.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="bin_from_grid.html">bin_from_grid()</a></code> <code><a href="bin_from_grid.html">grid_from_bin()</a></code>
+
+        </dt>
+        <dd>Bins on a regular grid</dd>
       </dl></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

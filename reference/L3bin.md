@@ -1,4 +1,4 @@
-# Initialize values for a particular binning
+# Bin scheme for a number of rows
 
 Set up the basic values for the bin scheme for given number of rows.
 

@@ -15,10 +15,17 @@
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/L3bin.html">Get started</a></li>
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/l3bins.html">Integerized Sinusoidal Binning Scheme for Level 3 Data</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/L3bin.html">Get started with L3bin</a></li>
+    <li><a class="dropdown-item" href="../articles/dggs.html">Bins as a discrete global grid</a></li>
+    <li><a class="dropdown-item" href="../articles/geometry.html">Geometry and reprojection</a></li>
+    <li><a class="dropdown-item" href="../articles/statistics.html">Statistics and maps</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>NASA documentation</h6></li>
+    <li><a class="dropdown-item" href="../articles/l3bins.html">Integerized Sinusoidal Binning Scheme for Level 3 Data</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
@@ -38,7 +45,8 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="l3bin-development-version">L3bin (development version)<a class="anchor" aria-label="anchor" href="#l3bin-development-version"></a></h2>
-<ul><li><p>New <code><a href="../reference/bin_from_grid.html">grid_from_bin()</a></code> creates a regular grid of values from values in bins, in longitude and latitude or a map projection. <code><a href="../reference/bin_from_grid.html">bin_from_grid()</a></code> gives the bin for each pixel, to use for many sets of values (<a href="https://github.com/hypertidy/L3bin/issues/4" class="external-link">#4</a>).</p></li>
+<ul><li><p>New website articles: get started, bins as a discrete global grid, geometry and reprojection, and statistics and maps. The README is now a short introduction.</p></li>
+<li><p>New <code><a href="../reference/bin_from_grid.html">grid_from_bin()</a></code> creates a regular grid of values from values in bins, in longitude and latitude or a map projection. <code><a href="../reference/bin_from_grid.html">bin_from_grid()</a></code> gives the bin for each pixel, to use for many sets of values (<a href="https://github.com/hypertidy/L3bin/issues/4" class="external-link">#4</a>).</p></li>
 <li><p><code><a href="../reference/bin_from_lonlat.html">bin_from_lonlat()</a></code> now gives <code>NA</code> for infinite latitudes, as it does for longitudes. Previously these were in the bins at the poles.</p></li>
 <li><p>New <code><a href="../reference/bin_stats.html">bin_stats()</a></code> summarizes values in bins as counts, sums, and sums of squares, with optional weights. New <code><a href="../reference/bin_stats.html">combine_stats()</a></code> adds these up over time, between files, or to a coarser grid (<a href="https://github.com/hypertidy/L3bin/issues/4" class="external-link">#4</a>).</p></li>
 </ul></div>

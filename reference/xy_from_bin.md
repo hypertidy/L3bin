@@ -52,8 +52,8 @@ vector the same length as `bin`, missing where `bin` is missing
 
 The wk package provides lightweight geometry vectors that other packages
 understand, so the result can be converted with for example
-`sf::st_as_sfc()`. All have the longitude latitude coordinate reference
-system
+[`sf::st_as_sfc()`](https://r-spatial.github.io/sf/reference/st_as_sfc.html).
+All have the longitude latitude coordinate reference system
 [`wk::wk_crs_longlat()`](https://paleolimbot.github.io/wk/reference/wk_crs_inherit.html).
 
 `rct_from_bin()` is the most compact way to store bin boundaries.
@@ -73,8 +73,9 @@ their neighbours, with exactly the same coordinates (also when
 `tolerance` is used), as needed for topology tools such as wkpool. The
 seam at longitude 180 is still two separate edges, at -180 and 180.
 
-To reproject bins, use `tolerance` and then `bigcurve::densify()`, which
-adds the points needed for a particular map projection. The
+To reproject bins, use `tolerance` and then
+[`bigcurve::densify()`](https://hypertidy.github.io/bigcurve/reference/densify.html),
+which adds the points needed for a particular map projection. The
 transformation can be done with
 [`wk::wk_transform()`](https://paleolimbot.github.io/wk/reference/wk_transform.html)
 and
