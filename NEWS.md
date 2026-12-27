@@ -1,4 +1,4 @@
-# L3bin (development version)
+# L3bin 0.3.0
 
 * New `xy_from_bin()`, `rct_from_bin()` and `polygon_from_bin()` create geometry
   vectors of bins with the wk package, for conversion to sf and other formats.
