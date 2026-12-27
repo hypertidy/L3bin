@@ -72,3 +72,47 @@ test_that("geometry vectors have a crs, and keep length and missing values", {
     expect_error(polygon_from_bin(1, 12, tolerance = bad), "invalid tolerance")
   }
 })
+
+# every edge as text that identifies the exact coordinates, in either direction
+edges <- function(p) {
+  xy <- wk::wk_coords(p)
+  pt <- sprintf("%a %a", xy$x, xy$y)
+  i <- which(diff(xy$feature_id) == 0)
+  data.frame(bin = xy$feature_id[i], x0 = xy$x[i], x1 = xy$x[i + 1],
+             y0 = xy$y[i], y1 = xy$y[i + 1],
+             key = paste(pmin(pt[i], pt[i + 1]), pmax(pt[i], pt[i + 1])))
+}
+
+test_that("nodes give edges that are shared exactly", {
+  for (nr in c(3, 12, 50)) {
+    tot <- L3bin(nr)$totbins
+    for (tol in list(NULL, 10000)) {
+      e <- edges(polygon_from_bin(seq_len(tot), nr, tolerance = tol, nodes = TRUE))
+      outer <- (abs(e$y0) == 90 & e$y0 == e$y1) | (abs(e$x0) == 180 & e$x0 == e$x1)
+      n <- table(e$key)[e$key]
+      # all are shared by two bins, except at the seam and the poles
+      expect_true(all(n[!outer] == 2))
+      expect_true(all(n[outer] == 1))
+
+      # and those are the neighbours, other than across the seam
+      pairs <- split(e$bin[!outer], e$key[!outer])
+      pairs <- unique(do.call(rbind, c(pairs, lapply(pairs, rev))))
+      nb <- neighbours_from_bin(seq_len(tot), nr)
+      nb <- cbind(rep(seq_len(tot), lengths(nb)), unlist(nb))
+      g <- L3bin(nr)
+      seam <- function(a, b) a %in% g$basebin & b == a + g$numbin[match(a, g$basebin)] - 1
+      nb <- nb[!(seam(nb[, 1], nb[, 2]) | seam(nb[, 2], nb[, 1])), ]
+      expect_setequal(paste(pairs[, 1], pairs[, 2]), paste(nb[, 1], nb[, 2]))
+    }
+  }
+})
+
+test_that("nodes don't change the shape of a bin, or depend on the others given", {
+  bins <- c(4, 50, 184, 100)
+  p <- polygon_from_bin(bins, 12)
+  n <- polygon_from_bin(bins, 12, nodes = TRUE)
+  expect_equal(wk::wk_envelope(n), wk::wk_envelope(p))
+  expect_true(all(table(wk::wk_coords(n)$feature_id) >= table(wk::wk_coords(p)$feature_id)))
+  expect_equal(n[2], polygon_from_bin(50, 12, nodes = TRUE))
+  expect_equal(is.na(polygon_from_bin(c(1, NA), 12, nodes = TRUE)), c(FALSE, TRUE))
+})

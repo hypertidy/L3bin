@@ -18,13 +18,21 @@
 #' parallel. The east and west edges are meridians, which are great circles
 #' already.
 #'
+#' Bins in adjacent rows don't line up, so a bin edge along a parallel usually has
+#' corners of other bins part way along it. With `nodes = TRUE` those are included
+#' in the polygon. Bins then share whole edges with their neighbours, with exactly
+#' the same coordinates (also when `tolerance` is used), as needed for topology
+#' tools such as wkpool. The seam at longitude 180 is still two separate edges, at
+#' -180 and 180.
+#'
 #' To reproject bins, use `tolerance` and then `bigcurve::densify()`, which adds
 #' the points needed for a particular map projection. The transformation can be
 #' done with [wk::wk_transform()] and `PROJ::proj_trans_create()`.
 #' @param bin bin number
 #' @param NUMROWS number of rows in the grid
 #' @param tolerance largest distance in metres allowed between a parallel and the
-#'   great circles that follow it, or `NULL` for only the four corners
+#'   great circles that follow it, or `NULL` to not add points
+#' @param nodes include the corners of bins in the adjacent rows?
 #' @return vector the same length as `bin`, missing where `bin` is missing
 #'   - `xy_from_bin()` a [wk::xy()] vector of bin centres
 #'   - `rct_from_bin()` a [wk::rct()] vector of bin boundaries
@@ -42,6 +50,7 @@
 #'
 #' polygon_from_bin(4, 12)
 #' polygon_from_bin(4, 12, tolerance = 50000)
+#' polygon_from_bin(4, 12, nodes = TRUE)
 xy_from_bin <- function(bin, NUMROWS) {
   ll <- lonlat_from_bin(bin, NUMROWS)
   wk::xy(ll[, "lon"], ll[, "lat"], crs = wk::wk_crs_longlat())
@@ -57,41 +66,77 @@ rct_from_bin <- function(bin, NUMROWS) {
 
 #' @rdname xy_from_bin
 #' @export
-polygon_from_bin <- function(bin, NUMROWS, tolerance = NULL) {
+polygon_from_bin <- function(bin, NUMROWS, tolerance = NULL, nodes = FALSE) {
   if (!is.null(tolerance) && (!is.numeric(tolerance) || length(tolerance) != 1L ||
                               !is.finite(tolerance) || tolerance <= 0)) {
     stop("invalid tolerance, must be a single positive number or NULL")
   }
-  ex <- extent_from_bin(bin, NUMROWS)
+  grid <- L3bin(NUMROWS)
+  .check_bin(bin, grid)
   out <- wk::wkb(rep(list(NULL), length(bin)), crs = wk::wk_crs_longlat())
   ok <- which(!is.na(bin))
   if (length(ok) < 1) return(out)
 
-  xmin <- ex[ok, "xmin"]
-  xmax <- ex[ok, "xmax"]
-  south <- .parallel_segments(ex[ok, "ymin"], xmax - xmin, tolerance)
-  north <- .parallel_segments(ex[ok, "ymax"], xmax - xmin, tolerance)
-
   ## anticlockwise, the southern edge from the west then the northern edge from
   ## the east, wk_polygon() closes the ring
-  n <- south + north + 2
-  index <- rep(seq_along(ok), n)
-  i <- sequence(n) - 1
-  is_south <- i <= south[index]
-  x <- ifelse(is_south, i / south[index],
-              1 - (i - south[index] - 1) / north[index])
-  ## weighted so that corners are exactly the bin boundaries
-  lon <- xmin[index] * (1 - x) + xmax[index] * x
-  lat <- ifelse(is_south, ex[ok, "ymin"][index], ex[ok, "ymax"][index])
+  south <- .parallel_edge(bin[ok], grid, -1, tolerance, nodes)
+  north <- .parallel_edge(bin[ok], grid, 1, tolerance, nodes)
+  north <- lapply(north, rev)
+  index <- c(south$index, north$index)
+  o <- order(index)
   out[ok] <- wk::as_wkb(wk::wk_polygon(
-    wk::xy(lon, lat, crs = wk::wk_crs_longlat()), feature_id = index))
+    wk::xy(c(south$lon, north$lon)[o], c(south$lat, north$lat)[o],
+           crs = wk::wk_crs_longlat()),
+    feature_id = index[o]))
   out
+}
+
+## points from west to east along the southern (side = -1) or northern (side = 1)
+## edge of each bin, with the index of the bin
+.parallel_edge <- function(bin, grid, side, tolerance, nodes) {
+  row <- findInterval(bin, grid$basebin)
+  P <- grid$numbin[row]
+  i <- bin - grid$basebin[row]
+  index <- rep(seq_along(bin), 2)
+  lon <- c(.edge_lon(i, P), .edge_lon(i + 1, P))
+
+  if (nodes) {
+    k <- which(row + side >= 1 & row + side <= grid$NUMROWS)
+    C <- grid$numbin[row[k] + side]
+    ## edges of the adjacent row strictly between those of the bin
+    s <- .seq_ranges((i[k] * C) %/% P[k] + 1,
+                     .ceiling_div((i[k] + 1) * C, P[k]) - 1)
+    index <- c(index, k[s$index])
+    lon <- c(lon, .edge_lon(s$value, C[s$index]))
+    o <- order(index, lon)
+    index <- index[o]
+    lon <- lon[o]
+  } else {
+    o <- order(index)
+    index <- index[o]
+    lon <- lon[o]
+  }
+  lat <- .edge_lat(row + (side - 1) / 2, grid$NUMROWS)[index]
+
+  if (!is.null(tolerance)) {
+    ## divide each piece only by its own ends, so that it's the same for the bins
+    ## on both sides
+    last <- c(diff(index) != 0, TRUE)
+    to <- c(lon[-1L], NA)
+    to[last] <- lon[last]
+    n <- .parallel_segments(lat, to - lon, tolerance)
+    s <- rep(seq_along(lon), n)
+    x <- (sequence(n) - 1) / n[s]
+    lon <- lon[s] * (1 - x) + to[s] * x
+    index <- index[s]
+    lat <- lat[s]
+  }
+  list(index = index, lon = lon, lat = lat)
 }
 
 ## number of great circle segments needed to follow a parallel of the given width
 ## (degrees) to within tolerance (metres)
 .parallel_segments <- function(lat, width, tolerance) {
-  if (is.null(tolerance)) return(rep(1, length(lat)))
   lat <- abs(lat) * pi / 180
   ## a great circle between points on a parallel is furthest from it midway, at
   ## latitude atan(tan(lat) / cos(half width))
