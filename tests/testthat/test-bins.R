@@ -67,7 +67,8 @@ test_that("crop_bins returns bins covering the extent", {
   expect_false(anyDuplicated(cb) > 0)
   # a point inside the extent falls in a returned bin
   expect_true(bin_from_lonlat(105, -47, nr) %in% cb)
-  expect_error(crop_bins(g, c(110, 100, -50, -45)), "invalid extent")
+  expect_error(crop_bins(g, c(100, 100, -50, -45)), "invalid extent")
+  expect_error(crop_bins(g, c(100, 110, -45, -50)), "invalid extent")
 })
 
 test_that("lon = 180 stays in the last bin of its row", {
@@ -83,4 +84,39 @@ test_that("lon = 180 stays in the last bin of its row", {
   tot <- L3bin(24)$totbins
   b <- bin_from_lonlat(rep(c(-180, 0, 180), each = 5), rep(c(-90, -45, 0, 45, 90), 3), 24)
   expect_true(all(b >= 1 & b <= tot))
+})
+
+test_that("crop_bins pads both ends of each row", {
+  nr <- 24
+  g <- L3bin(nr)
+  cb <- crop_bins(g, c(100, 110, -50, -45))
+  for (row in unique(findInterval(cb, g$basebin))) {
+    b <- cb[findInterval(cb, g$basebin) == row]
+    ends <- bin_from_lonlat(c(100, 110), rep(g$latbin[row], 2), nr)
+    expect_equal(b, seq(ends[1] - 1, ends[2] + 1))
+  }
+})
+
+test_that("crop_bins handles extents crossing the seam", {
+  nr <- 24
+  g <- L3bin(nr)
+  cb <- crop_bins(g, c(170, -170, -90, 90))
+  expect_false(is.unsorted(cb, strictly = TRUE))
+  expect_true(all(bin_from_lonlat(rep(c(175, 180, -180, -175), each = nr),
+                                  rep(g$latbin, 4), nr) %in% cb))
+  expect_false(any(bin_from_lonlat(c(0, 0), c(-10, 10), nr) %in% cb))
+  # the same bins as the two sides cropped separately
+  expect_equal(cb, sort(union(crop_bins(g, c(170, 180, -90, 90)),
+                              crop_bins(g, c(-180, -170, -90, 90)))))
+  # everything
+  expect_equal(crop_bins(g, c(-180, 180, -90, 90)), seq_len(g$totbins))
+  expect_equal(crop_bins(g, c(1, -1, -90, 90)), seq_len(g$totbins))
+})
+
+test_that("crop_bins works for extents smaller than a bin", {
+  g <- L3bin(24)
+  for (lat in c(-89.9, -46, 0.1, 7.4, 89.8)) {
+    cb <- crop_bins(g, c(10, 10.01, lat, lat + 0.01))
+    expect_true(bin_from_lonlat(10.005, lat + 0.005, 24) %in% cb)
+  }
 })

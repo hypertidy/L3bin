@@ -12,15 +12,25 @@ crop_bins(x, extent)
 \item{extent}{vector of 'c(xmin, xmax, ymin, ymax)'}
 }
 \value{
-integer vector of bins
+integer vector of bins, in increasing order
 }
 \description{
 Crop L3 list, returns bins that fall within the extent.
 }
 \details{
+The result covers the extent and is padded by up to one row to the north and
+south, and by one bin at each end of every row, without padding across the
+seam at longitude 180.
+
+If \code{xmin} is greater than \code{xmax} the extent crosses the seam, so
+\code{c(170, -170, -50, -40)} is the 20 degree wide region centred on longitude
+180. Longitudes outside \verb{[-180, 180]} are clamped to that range.
+
 This function previously lived in sosoc/croc where it is called crop_init
 }
 \examples{
 init <- L3bin(24)
 crop_bins(init, c(100, 110, -50, -45))
+## crossing the seam
+crop_bins(init, c(170, -170, -50, -45))
 }
