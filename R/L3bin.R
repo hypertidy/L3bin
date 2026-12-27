@@ -1,44 +1,52 @@
-#' @importFrom utils tail
-.snapout1 <- function(x, min, max) {
-  if (x[1] > min) x <- c(x[1] - 1, x)
-  if (tail(x, 1L) < max) x <- c(x, tail(x, 1) + 1)
-  x
-}
-# duplicated from sosoc/croc
-.seqfl <- function(fl) seq(fl[1], fl[length(fl)])
-
 #' Crop L3 init object with an extent
 #'
 #' Crop L3 list, returns bins that fall within the extent.
 #'
+#' The result covers the extent and is padded by up to one row to the north and
+#' south, and by one bin at each end of every row, without padding across the
+#' seam at longitude 180.
+#'
+#' If `xmin` is greater than `xmax` the extent crosses the seam, so
+#' `c(170, -170, -50, -40)` is the 20 degree wide region centred on longitude
+#' 180. Longitudes outside `[-180, 180]` are clamped to that range.
+#'
 #' This function previously lived in sosoc/croc where it is called crop_init
 #' @param x L3bin object
 #' @param extent vector of 'c(xmin, xmax, ymin, ymax)'
-#' @return  integer vector of bins
+#' @return  integer vector of bins, in increasing order
 #' @examples
 #' init <- L3bin(24)
 #' crop_bins(init, c(100, 110, -50, -45))
+#' ## crossing the seam
+#' crop_bins(init, c(170, -170, -50, -45))
 #' @export
 crop_bins <- function(x, extent) {
-  if (any(diff(extent)[c(1, 3)] <= 0)) stop("invalid extent, must be c(xmin, xmax, ymin, ymax)")
-  ext <- extent
-  nrows <- x$NUMROWS
-  ilat <- which(x$latbin >= ext[3L] & x$latbin <= ext[4L] )
-
-  ilat <- .snapout1(ilat, 1L, nrows)
-
-  basebin <- x$basebin[ilat]
-  latbin <- x$latbin[ilat]
-  listofbins <- vector("list", length(basebin))
-  for (i in seq_along(basebin)) {
-    firstbin <- bin_from_lonlat(ext[1L], latbin[i], nrows)
-    lastbin <- bin_from_lonlat(ext[2L], latbin[i], nrows)
-    firstlast <- .snapout1(c(firstbin, lastbin), basebin[i], basebin[+1] - 1)
-    listofbins[[i]] <- .seqfl(firstlast)
+  if (length(extent) != 4L || anyNA(extent) ||
+      extent[1L] == extent[2L] || extent[3L] >= extent[4L]) {
+    stop("invalid extent, must be c(xmin, xmax, ymin, ymax)")
   }
+  ## rows with centres in the extent, and one more either side
+  south <- max(sum(x$latbin < extent[3L]), 1)
+  north <- min(sum(x$latbin <= extent[4L]) + 1, x$NUMROWS)
+  row <- seq(south, north)
+  numbin <- x$numbin[row]
 
-  listofbins <- unlist(listofbins)
-  listofbins
+  lon <- pmin(pmax(extent[1:2], -180), 180)
+  ## 0-based columns, lon = 180 is in the last bin of its row
+  first <- pmax(pmin(floor((lon[1L] + 180) * numbin / 360), numbin - 1) - 1, 0)
+  last <- pmin(floor((lon[2L] + 180) * numbin / 360) + 1, numbin - 1)
+
+  if (extent[1L] < extent[2L]) {
+    col <- .seq_ranges(first, last)
+  } else {
+    ## crosses the seam: the start of the row to xmax, and xmin to the end,
+    ## or the whole row if those meet
+    meet <- first <= last + 1
+    col <- .seq_ranges(c(rep(0, length(row)), first[!meet]),
+                       c(ifelse(meet, numbin - 1, last), numbin[!meet] - 1))
+    row <- c(row, row[!meet])
+  }
+  sort(.as_bin(x$basebin[row[col$index]] + col$value, x))
 }
 
 

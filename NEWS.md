@@ -1,3 +1,21 @@
+# L3bin (development version)
+
+* New `neighbours_from_bin()` finds the bins adjacent to a bin, wrapping across
+  the seam at longitude 180 and around the poles.
+
+* New `parent_from_bin()` and `children_from_bin()` relate bins between grids
+  whose number of rows differs by an integer factor. Bins don't nest exactly, so
+  the relationship is by bin centre.
+
+* `crop_bins()` now accepts extents that cross longitude 180, given with
+  `xmin > xmax`. Previously this was an error.
+
+* `crop_bins()` now pads the eastern end of each row by one bin, as it always
+  has the western end.
+
+* `crop_bins()` no longer fails for extents too narrow in latitude to contain a
+  row centre.
+
 # L3bin 0.1.0
 
 First versioned release, adding a version number, documentation
