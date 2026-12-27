@@ -24,6 +24,13 @@ Suggests:
     rmarkdown,
     testthat (>= 3.0.0)
 Config/Needs/website: 
-    pkgdown
+    bigcurve,
+    maps,
+    nanoparquet,
+    pkgdown,
+    PROJ,
+    sf,
+    wkpool,
+    ximage
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.1

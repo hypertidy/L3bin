@@ -2,7 +2,7 @@
 % Please edit documentation in R/L3bin.R
 \name{crop_bins}
 \alias{crop_bins}
-\title{Crop L3 init object with an extent}
+\title{Bins within an extent}
 \usage{
 crop_bins(x, extent)
 }

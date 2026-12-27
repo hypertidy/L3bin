@@ -1,4 +1,4 @@
-#' Crop L3 init object with an extent
+#' Bins within an extent
 #'
 #' Crop L3 list, returns bins that fall within the extent.
 #'
@@ -75,7 +75,7 @@ row_from_lat <- function(lat, NUMROWS) {
 }
 
 
-#' Generate bin number from longitude latitude.
+#' Bin number from longitude and latitude
 #'
 #' Bin number from longitude and latitude for a given grid with NUMROWS unique latitudes.
 #'
@@ -111,7 +111,7 @@ bin_from_lonlat <- function(lon, lat, NUMROWS) {
   .as_bin(grid$basebin[row] + col, grid)
 }
 
-#' Longitude and latitude from bin number.
+#' Longitude and latitude from bin number
 #'
 #' Generate longitude and latitude coordinates from bin number.
 #'
@@ -132,7 +132,7 @@ lonlat_from_bin <- function(bins, NUMROWS) {
   cbind(lon, lat)
 }
 
-#' Initialize values for a particular binning
+#' Bin scheme for a number of rows
 #'
 #' Set up the basic values for the bin scheme for given number of rows.
 #'

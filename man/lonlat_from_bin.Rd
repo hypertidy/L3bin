@@ -2,7 +2,7 @@
 % Please edit documentation in R/L3bin.R
 \name{lonlat_from_bin}
 \alias{lonlat_from_bin}
-\title{Longitude and latitude from bin number.}
+\title{Longitude and latitude from bin number}
 \usage{
 lonlat_from_bin(bins, NUMROWS)
 }
