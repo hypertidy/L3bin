@@ -19,3 +19,7 @@
   : Parent and child bins between grid resolutions
 - [`row_from_lat()`](https://hypertidy.github.io/L3bin/reference/row_from_lat.md)
   : Latitude to row
+- [`xy_from_bin()`](https://hypertidy.github.io/L3bin/reference/xy_from_bin.md)
+  [`rct_from_bin()`](https://hypertidy.github.io/L3bin/reference/xy_from_bin.md)
+  [`polygon_from_bin()`](https://hypertidy.github.io/L3bin/reference/xy_from_bin.md)
+  : Bins as geometry vectors

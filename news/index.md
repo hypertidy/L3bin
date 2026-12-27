@@ -1,5 +1,21 @@
 # Changelog
 
+## L3bin (development version)
+
+- New
+  [`xy_from_bin()`](https://hypertidy.github.io/L3bin/reference/xy_from_bin.md),
+  [`rct_from_bin()`](https://hypertidy.github.io/L3bin/reference/xy_from_bin.md)
+  and
+  [`polygon_from_bin()`](https://hypertidy.github.io/L3bin/reference/xy_from_bin.md)
+  create geometry vectors of bins with the wk package, for conversion to
+  sf and other formats.
+  [`polygon_from_bin()`](https://hypertidy.github.io/L3bin/reference/xy_from_bin.md)
+  can add points along the parallels, so that tools which read edges as
+  great circles, such as s2 and bigcurve, keep the shape of the bins
+  ([\#2](https://github.com/hypertidy/L3bin/issues/2)).
+
+- L3bin now imports the wk package.
+
 ## L3bin 0.2.0
 
 - New
