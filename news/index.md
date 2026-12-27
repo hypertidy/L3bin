@@ -1,6 +1,6 @@
 # Changelog
 
-## L3bin (development version)
+## L3bin 0.2.0
 
 - New
   [`neighbours_from_bin()`](https://hypertidy.github.io/L3bin/reference/neighbours_from_bin.md)
