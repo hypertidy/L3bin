@@ -316,6 +316,31 @@ c(sum(both$n), sum(coarse$n))
 #> [1] 20000 20000
 ```
 
+## Regular grids
+
+`grid_from_bin()` creates a matrix of pixel values from values in bins,
+using the bin at the centre of each pixel. The grid can be any size and
+extent in longitude and latitude, or in a map projection.
+
+``` r
+op <- par(mfrow = c(1, 2), mar = c(3, 3, 1, 1))
+m <- grid_from_bin(both$bin, both$mean, nr)
+ximage::ximage(m, extent = attr(m, "extent"), asp = 1, col = hcl.colors(64))
+
+m <- grid_from_bin(both$bin, both$mean, nr, dimension = c(400, 400),
+                   extent = c(-1, 1, -1, 1) * 9e6, crs = "+proj=laea +lat_0=-90")
+ximage::ximage(m, extent = attr(m, "extent"), asp = 1, col = hcl.colors(64))
+```
+
+<img src="man/figures/README-grid-1.png" alt="" width="100%" />
+
+``` r
+par(op)
+```
+
+For many sets of values on the same grid, use `bin_from_grid()` once and
+look up each set of values with `match()`.
+
 ## Code of Conduct
 
 Please note that the L3bin project is released with a [Contributor Code
