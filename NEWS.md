@@ -1,4 +1,4 @@
-# L3bin (development version)
+# L3bin 0.2.0
 
 * New `neighbours_from_bin()` finds the bins adjacent to a bin, wrapping across
   the seam at longitude 180 and around the poles.
