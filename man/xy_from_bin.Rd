@@ -10,7 +10,7 @@ xy_from_bin(bin, NUMROWS)
 
 rct_from_bin(bin, NUMROWS)
 
-polygon_from_bin(bin, NUMROWS, tolerance = NULL)
+polygon_from_bin(bin, NUMROWS, tolerance = NULL, nodes = FALSE)
 }
 \arguments{
 \item{bin}{bin number}
@@ -18,7 +18,9 @@ polygon_from_bin(bin, NUMROWS, tolerance = NULL)
 \item{NUMROWS}{number of rows in the grid}
 
 \item{tolerance}{largest distance in metres allowed between a parallel and the
-great circles that follow it, or \code{NULL} for only the four corners}
+great circles that follow it, or \code{NULL} to not add points}
+
+\item{nodes}{include the corners of bins in the adjacent rows?}
 }
 \value{
 vector the same length as \code{bin}, missing where \code{bin} is missing
@@ -48,6 +50,13 @@ as many as needed for great circles between them to stay that close to the
 parallel. The east and west edges are meridians, which are great circles
 already.
 
+Bins in adjacent rows don't line up, so a bin edge along a parallel usually has
+corners of other bins part way along it. With \code{nodes = TRUE} those are included
+in the polygon. Bins then share whole edges with their neighbours, with exactly
+the same coordinates (also when \code{tolerance} is used), as needed for topology
+tools such as wkpool. The seam at longitude 180 is still two separate edges, at
+-180 and 180.
+
 To reproject bins, use \code{tolerance} and then \code{bigcurve::densify()}, which adds
 the points needed for a particular map projection. The transformation can be
 done with \code{\link[wk:wk_transform]{wk::wk_transform()}} and \code{PROJ::proj_trans_create()}.
@@ -62,6 +71,7 @@ plot(xy_from_bin(bins, 24), add = TRUE, pch = "+")
 
 polygon_from_bin(4, 12)
 polygon_from_bin(4, 12, tolerance = 50000)
+polygon_from_bin(4, 12, nodes = TRUE)
 }
 \seealso{
 \code{\link[=lonlat_from_bin]{lonlat_from_bin()}} and \code{\link[=extent_from_bin]{extent_from_bin()}} for the same values in a

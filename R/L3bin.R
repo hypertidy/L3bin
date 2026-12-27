@@ -178,10 +178,11 @@ L3bin <- function(NUMROWS = 2160) {
 #' points(lonlat_from_bin(1:bins$totbins, 12), pch = "+", cex = .8)
 #' rect(ex[,1], ex[,3], ex[,2], ex[,4])
 extent_from_bin <- function(bin, NUMROWS) {
-  centre <- lonlat_from_bin(bin, NUMROWS)
   grid <- L3bin(NUMROWS)
-  dx <- 180 / grid$numbin[findInterval(bin, grid$basebin)]
-  dy <- 90 / NUMROWS
-  cbind(xmin = centre[, 1L] - dx, xmax = centre[, 1L] + dx,
-        ymin = centre[, 2L] - dy, ymax = centre[, 2L] + dy)
+  .check_bin(bin, grid)
+  row <- findInterval(bin, grid$basebin)
+  col <- bin - grid$basebin[row]
+  numbin <- grid$numbin[row]
+  cbind(xmin = .edge_lon(col, numbin), xmax = .edge_lon(col + 1, numbin),
+        ymin = .edge_lat(row - 1, NUMROWS), ymax = .edge_lat(row, NUMROWS))
 }

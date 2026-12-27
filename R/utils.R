@@ -47,3 +47,9 @@
   lon[east] <- 180 - (180 - lon[east]) %% 360
   lon
 }
+
+## Longitude and latitude of the edge i of n across the globe. The products are
+## exact and there is a single rounded division, so an edge at the same place has
+## identical longitude in every bin and row that it belongs to.
+.edge_lon <- function(i, n) 360 * i / n - 180
+.edge_lat <- function(i, n) 180 * i / n - 90
