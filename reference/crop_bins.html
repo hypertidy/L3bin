@@ -60,18 +60,27 @@
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>integer vector of bins</p>
+    <p>integer vector of bins, in increasing order</p>
     </div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
-    <p>This function previously lived in sosoc/croc where it is called crop_init</p>
+    <p>The result covers the extent and is padded by up to one row to the north and
+south, and by one bin at each end of every row, without padding across the
+seam at longitude 180.</p>
+<p>If <code>xmin</code> is greater than <code>xmax</code> the extent crosses the seam, so
+<code>c(170, -170, -50, -40)</code> is the 20 degree wide region centred on longitude
+180. Longitudes outside <code>[-180, 180]</code> are clamped to that range.</p>
+<p>This function previously lived in sosoc/croc where it is called crop_init</p>
     </div>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">init</span> <span class="op">&lt;-</span> <span class="fu"><a href="L3bin.html">L3bin</a></span><span class="op">(</span><span class="fl">24</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">crop_bins</span><span class="op">(</span><span class="va">init</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">100</span>, <span class="fl">110</span>, <span class="op">-</span><span class="fl">50</span>, <span class="op">-</span><span class="fl">45</span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1]  69  70  99 100 101 135 136 137</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  69  70  71  99 100 101 102 135 136 137 138</span>
+<span class="r-in"><span><span class="co">## crossing the seam</span></span></span>
+<span class="r-in"><span><span class="fu">crop_bins</span><span class="op">(</span><span class="va">init</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">170</span>, <span class="op">-</span><span class="fl">170</span>, <span class="op">-</span><span class="fl">50</span>, <span class="op">-</span><span class="fl">45</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1]  49  50  74  75  76  77 106 107 108 109 110 142 143</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

@@ -197,6 +197,11 @@ By contributing to this project, you agree to abide by its terms.
   : Calculate bin boundaries from bin number
 - [`lonlat_from_bin()`](https://hypertidy.github.io/L3bin/reference/lonlat_from_bin.md)
   : Longitude and latitude from bin number.
+- [`neighbours_from_bin()`](https://hypertidy.github.io/L3bin/reference/neighbours_from_bin.md)
+  : Neighbouring bins from bin number
+- [`parent_from_bin()`](https://hypertidy.github.io/L3bin/reference/parent_from_bin.md)
+  [`children_from_bin()`](https://hypertidy.github.io/L3bin/reference/parent_from_bin.md)
+  : Parent and child bins between grid resolutions
 - [`row_from_lat()`](https://hypertidy.github.io/L3bin/reference/row_from_lat.md)
   : Latitude to row
 
