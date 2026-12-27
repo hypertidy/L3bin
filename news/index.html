@@ -38,7 +38,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="l3bin-development-version">L3bin (development version)<a class="anchor" aria-label="anchor" href="#l3bin-development-version"></a></h2>
-<ul><li>New <code><a href="../reference/bin_stats.html">bin_stats()</a></code> summarizes values in bins as counts, sums, and sums of squares, with optional weights. New <code><a href="../reference/bin_stats.html">combine_stats()</a></code> adds these up over time, between files, or to a coarser grid (<a href="https://github.com/hypertidy/L3bin/issues/4" class="external-link">#4</a>).</li>
+<ul><li><p>New <code><a href="../reference/bin_from_grid.html">grid_from_bin()</a></code> creates a regular grid of values from values in bins, in longitude and latitude or a map projection. <code><a href="../reference/bin_from_grid.html">bin_from_grid()</a></code> gives the bin for each pixel, to use for many sets of values (<a href="https://github.com/hypertidy/L3bin/issues/4" class="external-link">#4</a>).</p></li>
+<li><p><code><a href="../reference/bin_from_lonlat.html">bin_from_lonlat()</a></code> now gives <code>NA</code> for infinite latitudes, as it does for longitudes. Previously these were in the bins at the poles.</p></li>
+<li><p>New <code><a href="../reference/bin_stats.html">bin_stats()</a></code> summarizes values in bins as counts, sums, and sums of squares, with optional weights. New <code><a href="../reference/bin_stats.html">combine_stats()</a></code> adds these up over time, between files, or to a coarser grid (<a href="https://github.com/hypertidy/L3bin/issues/4" class="external-link">#4</a>).</p></li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.0" id="l3bin-030">L3bin 0.3.0<a class="anchor" aria-label="anchor" href="#l3bin-030"></a></h2>

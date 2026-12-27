@@ -27,7 +27,7 @@ bin_from_lonlat(lon, lat, NUMROWS)
 
 vector of bin numbers, integer unless the grid has too many bins (see
 [`L3bin()`](https://hypertidy.github.io/L3bin/reference/L3bin.md)), and
-`NA` where `lon` or `lat` is missing
+`NA` where `lon` or `lat` is missing or infinite
 
 ## Details
 

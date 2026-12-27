@@ -77,7 +77,8 @@ To reproject bins, use `tolerance` and then `bigcurve::densify()`, which
 adds the points needed for a particular map projection. The
 transformation can be done with
 [`wk::wk_transform()`](https://paleolimbot.github.io/wk/reference/wk_transform.html)
-and `PROJ::proj_trans_create()`.
+and
+[`PROJ::proj_trans_create()`](https://hypertidy.github.io/PROJ/reference/proj_trans_create.html).
 
 ## See also
 

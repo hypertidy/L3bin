@@ -4,6 +4,9 @@
 
 - [`L3bin()`](https://hypertidy.github.io/L3bin/reference/L3bin.md) :
   Initialize values for a particular binning
+- [`bin_from_grid()`](https://hypertidy.github.io/L3bin/reference/bin_from_grid.md)
+  [`grid_from_bin()`](https://hypertidy.github.io/L3bin/reference/bin_from_grid.md)
+  : Bins on a regular grid
 - [`bin_from_lonlat()`](https://hypertidy.github.io/L3bin/reference/bin_from_lonlat.md)
   : Generate bin number from longitude latitude.
 - [`bin_stats()`](https://hypertidy.github.io/L3bin/reference/bin_stats.md)
