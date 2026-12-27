@@ -2,7 +2,7 @@
 % Please edit documentation in R/L3bin.R
 \name{L3bin}
 \alias{L3bin}
-\title{Initialize values for a particular binning}
+\title{Bin scheme for a number of rows}
 \usage{
 L3bin(NUMROWS = 2160)
 }

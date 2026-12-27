@@ -2,7 +2,7 @@
 % Please edit documentation in R/L3bin.R
 \name{bin_from_lonlat}
 \alias{bin_from_lonlat}
-\title{Generate bin number from longitude latitude.}
+\title{Bin number from longitude and latitude}
 \usage{
 bin_from_lonlat(lon, lat, NUMROWS)
 }

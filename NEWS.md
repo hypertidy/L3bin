@@ -1,5 +1,8 @@
 # L3bin (development version)
 
+* New website articles: get started, bins as a discrete global grid, geometry and
+  reprojection, and statistics and maps. The README is now a short introduction.
+
 * New `grid_from_bin()` creates a regular grid of values from values in bins, in
   longitude and latitude or a map projection. `bin_from_grid()` gives the bin for
   each pixel, to use for many sets of values (#4).

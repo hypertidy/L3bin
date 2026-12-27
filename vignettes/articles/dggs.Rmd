@@ -1,0 +1,79 @@
+---
+title: "Bins as a discrete global grid"
+description: >
+  Neighbours across the seam and the poles, and how bins relate between grids of different resolution.
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4)
+```
+
+A discrete global grid system (DGGS) covers the globe with cells, gives each cell a number, and relates cells to their neighbours and to cells at other resolutions. The Level 3 bins weren't designed as one, but they can do most of the same things.
+
+## Neighbours
+
+`neighbours_from_bin()` finds the bins that share an edge with a bin. Rows wrap at longitude 180, and the three bins in a polar row are neighbours of each other.
+
+```{r neighbours}
+library(L3bin)
+nr <- 12
+bin <- bin_from_lonlat(c(-179, 20), c(-40, 20), nr)
+nb <- neighbours_from_bin(bin, nr)
+nb
+
+ex <- extent_from_bin(1:L3bin(nr)$totbins, nr)
+fill <- rep(NA, nrow(ex))
+fill[unlist(nb)] <- "grey80"
+fill[bin] <- "firebrick"
+plot(c(-180, 180), c(-90, 90), type = "n", asp = 1, xlab = "lon", ylab = "lat")
+rect(ex[, 1], ex[, 3], ex[, 2], ex[, 4], col = fill)
+```
+
+Rows have different numbers of bins, so the number of neighbours varies.
+
+```{r count}
+table(lengths(neighbours_from_bin(1:L3bin(nr)$totbins, nr)))
+```
+
+Use `corners = TRUE` to include bins that touch only at a corner.
+
+## Parents and children
+
+Some grids have a number of rows that is a multiple of another, such as NASA's 2160, 4320 and 8640. The *rows* of these grids nest exactly: with a factor of 2, each row is split into two. 
+
+The *bins* don't nest, because the number of bins in each row is rounded to a whole number. Here are the edges of bins with 24 rows, over those with 12.
+
+```{r nest, fig.width = 5.5, fig.height = 5.5}
+fine <- extent_from_bin(1:L3bin(24)$totbins, 24)
+plot(c(-180, -90), c(0, 90), type = "n", asp = 1, xlab = "lon", ylab = "lat")
+rect(fine[, 1], fine[, 3], fine[, 2], fine[, 4], border = "grey70")
+rect(ex[, 1], ex[, 3], ex[, 2], ex[, 4], border = "firebrick", lwd = 2)
+```
+
+To relate the bins anyway, `parent_from_bin()` uses the bin that contains the *centre* of the finer bin. `children_from_bin()` is the reverse.
+
+```{r family}
+parent_from_bin(1:9, 24)
+children_from_bin(1:3, 12)
+```
+
+Every bin has exactly one parent, so nothing is lost or counted twice when bins are combined into their parents. Most bins have four children, but not all of them.
+
+```{r children}
+table(lengths(children_from_bin(1:L3bin(12)$totbins, 12)))
+```
+
+## What this means for data
+
+- **Totals are exact.** Counts and sums added up by parent have the same totals as before.
+- **Individual bins are approximate.** A bin that crosses the edge of its parent takes all of its data with it, so the result isn't the same as binning the original points on the coarser grid.
+- **Going through an intermediate grid can matter.** The parent of a parent isn't always the bin found by going directly. Use `factor` to go straight to the resolution that's needed.
+
+```{r direct}
+bin <- 1:L3bin(96)$totbins
+direct <- parent_from_bin(bin, 96, factor = 4)
+steps <- parent_from_bin(parent_from_bin(bin, 96), 48)
+mean(direct == steps)
+```
+
+See [Statistics and maps](statistics.html) for how to aggregate data with `combine_stats()`.
